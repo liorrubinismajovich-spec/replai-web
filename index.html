@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReplAI</title>
+<meta name="claude:search" content="Landing page for ReplAI, an AI receptionist that answers WhatsApp messages and books appointments for barbershops, salons and clinics. Hebrew right-to-left site in navy, white and gray with a phone chat mock-up, how it works, features, pricing, FAQ and contact. Similar to a SaaS product homepage.">
+<meta name="description" content="ReplAI – מזכירה חכמה עם AI בוואטסאפ לעסקים עם תורים. עונה 24/7, קובעת תורים ומעדכנת את בעל העסק.">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday business, calm and confident
+   IDEA a WhatsApp conversation that a receptionist answers at night
+   PICTURE a phone showing a real booking chat with the owner's summary card
+   COLOUR navy #0B1B33 field, white, cool grays, one green for "online"
+   TYPE Heebo 800 for titles + Heebo/Inter text
+   LAYOUT navy first screen: text + phone; then white bands; stacks on phone */
+:root{color-scheme:light dark;--navy:#0B1B33;--navy2:#13294B;--bg:light-dark(#ffffff,#08121f);--soft:light-dark(#F2F4F8,#0f1d31);--ink:light-dark(#0B1B33,#E9EDF3);--muted:light-dark(#5B6678,#9AA6B8);--line:light-dark(#DDE2EA,#1f3150);--on:#25D366}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Heebo,Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(28px,4vw,40px);text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(48px,7vw,96px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.main{background:#fff;color:var(--navy)}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.4);color:#fff}
+.btn.dark{background:var(--navy);color:#fff}
+:root[data-theme=dark] .btn.dark{background:#E9EDF3;color:var(--navy)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:700 21px Inter,sans-serif;text-decoration:none;color:#fff}
+.brand img{width:34px;height:34px;border-radius:50%}
+.brand b{font-weight:300;color:#9AA6B8}
+.nav{display:flex;gap:22px;margin-inline-start:auto;font-size:15px}
+.nav a{text-decoration:none;opacity:.85}
+.nav a:hover{opacity:1}
+.lang{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;height:36px;padding:0 10px;font:500 14px Inter,sans-serif;cursor:pointer}
+@media(max-width:760px){.nav{display:none}.lang{margin-inline-start:auto}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#" dir="ltr"><img src="logo.png" alt="">Repl<b>AI</b></a>
+  <nav class="nav"><a href="#how" data-t="nav1">איך זה עובד</a><a href="#features" data-t="nav2">מה היא עושה</a><a href="#pricing" data-t="nav3">מחירים</a><a href="#faq" data-t="nav4">שאלות</a></nav>
+  <button class="lang" id="lang" type="button">English</button>
+</div></header>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 85% 0%,var(--navy2),var(--navy) 60%);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(40px,6vw,84px)}
+.hero h1{font-size:clamp(36px,5.4vw,58px);text-wrap:balance}
+.hero h1 .h1b{color:#9AA6B8;font-weight:500}
+.hero p.lead{font-size:clamp(17px,1.6vw,20px);color:#C9D1DD;margin-top:18px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:26px;font-size:15px;color:#C9D1DD}
+.chips span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--on);margin-inline-end:8px}
+.phone{justify-self:center;width:min(340px,100%);background:#0E1726;border-radius:38px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 1.5px rgba(255,255,255,.12)}
+.scr{background:#ECE5DD;border-radius:28px;overflow:hidden;color:#111}
+.bar{background:#0B1B33;color:#fff;display:flex;align-items:center;gap:10px;padding:14px 14px 12px}
+.av{width:36px;height:36px;border-radius:50%;background:#fff;color:#0B1B33;display:grid;place-items:center;font:800 16px Inter}
+.bar b{display:block;font-size:15px}.bar small{font-size:12px;color:#9fe3b6}
+.msgs{padding:14px 12px 16px;display:flex;flex-direction:column;gap:8px;font-size:14.5px;line-height:1.45}
+.m{max-width:85%;padding:8px 11px 6px;border-radius:12px;background:#fff;align-self:flex-start;box-shadow:0 1px 0 rgba(0,0,0,.08)}
+.m.me{align-self:flex-end;background:#D9FDD3}
+.m i{display:block;text-align:left;font-style:normal;font-size:11px;color:#667}
+.sum{background:#FFF8E6;border:1px solid #F0DCA4;border-radius:10px;padding:8px 10px;margin-top:6px;font-size:13px}
+.sum b{display:block;font-size:12px;color:#8a6414}
+.note{font-size:12px;color:#9AA6B8;text-align:center;margin-top:10px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.phone{width:min(320px,100%)}}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1><span data-t="h1">מזכירה חכמה בוואטסאפ של העסק שלכם. </span><span class="h1b" data-t="h1b">עונה תמיד, קובעת תורים לבד.</span></h1>
+    <p class="lead" data-t="lead">ReplAI עונה ללקוחות שלכם בוואטסאפ ברגע שהם כותבים, גם כשאתם באמצע עבודה או אחרי שעות הפעילות. היא מציעה שעות פנויות, קובעת את התור ושולחת לכם סיכום.</p>
+    <div class="cta">
+      <a class="btn main" id="ctaTop" href="https://wa.me/972544027682" data-t="cta1">קבלו גרסת ניסיון לעסק שלכם</a>
+      <a class="btn ghost" href="#how" data-t="cta2">איך זה עובד</a>
+    </div>
+    <div class="chips"><span data-t="c1">עונה 24/7</span><span data-t="c2">6 שפות</span><span data-t="c3">נשארים עם הוואטסאפ שלכם</span></div>
+  </div>
+  <div>
+    <div class="phone" aria-label="דוגמה לשיחה" dir="rtl">
+      <div class="scr">
+        <div class="bar"><div class="av">✂</div><div><b data-t="biz">המספרה שלכם</b><small data-t="online">מזכירה עם AI · עונה מיד</small></div></div>
+        <div class="msgs">
+          <div class="m me">היי, יש תור לתספורת ביום שלישי?<i>23:14</i></div>
+          <div class="m">היי! 😊 ביום שלישי אנחנו פתוחים 10:00–18:00. אפשר לקבוע ב־11:00 או ב־16:30. מה השם שלך?<i>23:14</i></div>
+          <div class="m me">דנה, 16:30 מעולה<i>23:15</i></div>
+          <div class="m">נקבע! נתראה ביום שלישי ב־16:30, דנה ✂️<div class="sum"><b>📋 כך זה יגיע לעסק</b>דנה · תספורת · שלישי 16:30 · לא דחוף</div><i>23:15</i></div>
+        </div>
+      </div>
+    </div>
+    <p class="note" data-t="sample">שיחה לדוגמה</p>
+  </div>
+</div></section>
+
+<style>
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.step{background:var(--soft);border-radius:16px;padding:26px}
+.step .n{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 17px Inter;margin-bottom:16px}
+:root[data-theme=dark] .step .n{background:#E9EDF3;color:var(--navy)}
+.step h3{font-size:21px;margin-bottom:8px}
+.step p{color:var(--muted)}
+.sub{color:var(--muted);margin-top:12px;max-width:40em}
+@media(max-width:760px){.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="how"><div class="wrap">
+  <h2 data-t="howT">מוכנה לעבודה תוך יום</h2>
+  <p class="sub" data-t="howS">אין אפליקציה חדשה ללמוד ואין צורך להחליף מספר. ReplAI מתחברת לוואטסאפ ביזנס שכבר יש לכם.</p>
+  <div class="how">
+    <div class="step"><div class="n">1</div><h3 data-t="s1t">מספרים לנו על העסק</h3><p data-t="s1p">שעות פעילות, שירותים, משך כל טיפול ומחירים. 10 דקות בשיחה.</p></div>
+    <div class="step"><div class="n">2</div><h3 data-t="s2t">מחברים את הוואטסאפ</h3><p data-t="s2p">לחיצה על קישור, כניסה עם פייסבוק וסריקת קוד QR מאפליקציית וואטסאפ ביזנס.</p></div>
+    <div class="step"><div class="n">3</div><h3 data-t="s3t">היא מתחילה לענות</h3><p data-t="s3p">כל הודעה מקבלת תשובה מיד. אתם רואים הכול ויכולים לענות בעצמכם מתי שרוצים.</p></div>
+  </div>
+</div></section>
+
+<style>
+.feat{background:var(--soft)}
+.fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 36px;margin-top:36px}
+.f h3{font-size:19px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.f h3 svg{flex:none;width:26px;height:26px;color:var(--ink)}
+.f p{color:var(--muted);font-size:16px}
+@media(max-width:860px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.fg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band feat" id="features"><div class="wrap">
+  <h2 data-t="fT">מה המזכירה עושה בשבילכם</h2>
+  <div class="fg">
+    <div class="f"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="f1t">עונה בכל שעה</span></h3><p data-t="f1p">בלילה, בשבת ובאמצע תספורת. לקוח שכותב מקבל תשובה תוך שניות ולא הולך למתחרה.</p></div>
+    <div class="f"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span data-t="f2t">קובעת תורים</span></h3><p data-t="f2p">מציעה שעות פנויות לפי שעות הפעילות שלכם, מבקשת שם וסוגרת את התור.</p></div>
+    <div class="f"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14v12H8l-3 3z"/><path d="M9 9h6M9 12h4"/></svg><span data-t="f3t">שולחת לכם סיכום</span></h3><p data-t="f3p">על כל תור חדש: שם, סוג השירות, השעה ואם זה דחוף.</p></div>
+    <div class="f"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-t="f4t">מדברת 6 שפות</span></h3><p data-t="f4p">עברית, אנגלית, רוסית, ערבית, ספרדית וצרפתית. עונה בשפה שהלקוח כותב בה.</p></div>
+    <div class="f"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/></svg><span data-t="f5t">לא ממציאה</span></h3><p data-t="f5p">מחירים ושירותים רק לפי מה שהגדרתם. מה שהיא לא יודעת, היא מעבירה אליכם.</p></div>
+    <div class="f"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span data-t="f6t">אותו מספר, אותה אפליקציה</span></h3><p data-t="f6p">ממשיכים להשתמש בוואטסאפ ביזנס כרגיל ורואים כל שיחה.</p></div>
+  </div>
+</div></section>
+
+<style>
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:36px;max-width:860px}
+.plan{border:1.5px solid var(--line);border-radius:18px;padding:28px}
+.plan.hi{border-color:var(--ink)}
+.plan h3{font-size:20px}
+.price{font:800 clamp(34px,4vw,44px)/1 Inter,sans-serif;margin:14px 0 4px;white-space:nowrap}
+.price small{font:500 16px Heebo,sans-serif;color:var(--muted)}
+.plan ul{margin:16px 0 0;padding:0 20px 0 0;color:var(--muted)}
+.plan li{margin:4px 0}
+.found{margin-top:20px;max-width:860px;background:var(--soft);border-radius:14px;padding:16px 20px}
+@media(max-width:640px){.plans{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="pricing"><div class="wrap">
+  <h2 data-t="pT">מחירים פשוטים</h2>
+  <p class="sub" data-t="pS">בלי התחייבות שנתית. המחירים סופיים (עוסק פטור ממע״מ).</p>
+  <div class="plans">
+    <div class="plan hi"><h3 data-t="p1t">מספרות, ברבריות וקוסמטיקה</h3><div class="price">₪349 <small data-t="pm">לחודש</small></div><p data-t="p1i">התקנה חד־פעמית ₪990</p><ul><li data-t="pa">מענה 24/7 בוואטסאפ</li><li data-t="pb">קביעת תורים וסיכום לבעל העסק</li><li data-t="pc">6 שפות</li></ul></div>
+    <div class="plan"><h3 data-t="p2t">מרפאות שיניים וקליניקות</h3><div class="price">₪449 <small data-t="pm2">לחודש</small></div><p data-t="p2i">התקנה חד־פעמית ₪2,500</p><ul><li data-t="pd">כל מה שבחבילה הבסיסית</li><li data-t="pe">זיהוי פניות דחופות</li><li data-t="pf">התאמה לסוגי טיפולים</li></ul></div>
+  </div>
+  <p class="found" data-t="found">לשלושת העסקים הראשונים: התקנה בחינם וחודש ראשון חינם.</p>
+</div></section>
+
+<style>
+.faq{background:var(--soft)}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0;max-width:820px}
+.faq summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:left;font-weight:400}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--muted);margin-top:8px}
+</style>
+<section class="band faq" id="faq"><div class="wrap">
+  <h2 data-t="qT">שאלות נפוצות</h2>
+  <div style="margin-top:20px">
+    <details><summary data-t="q1">צריך להחליף מספר או אפליקציה?</summary><p data-t="a1">לא. ReplAI מתחברת למספר הוואטסאפ ביזנס הקיים שלכם, ואתם ממשיכים להשתמש באפליקציה כרגיל.</p></details>
+    <details><summary data-t="q2">מה אם הלקוח רוצה לדבר עם אדם?</summary><p data-t="a2">אתם רואים כל שיחה ויכולים להיכנס ולענות בכל רגע. מה שהמזכירה לא יודעת, היא מעבירה אליכם.</p></details>
+    <details><summary data-t="q3">מה צריך כדי להתחיל?</summary><p data-t="a3">וואטסאפ ביזנס פעיל, חשבון פייסבוק לחיבור, ורשימה של השירותים, המחירים ושעות הפעילות.</p></details>
+    <details><summary data-t="q4">אפשר לנסות לפני שמשלמים?</summary><p data-t="a4">כן. שלחו לנו הודעה ונכין גרסת ניסיון עם השם והשעות של העסק שלכם.</p></details>
+  </div>
+</div></section>
+
+<style>
+.end{background:var(--navy);color:#fff;text-align:center}
+.end h2{color:#fff}
+.end p{color:#C9D1DD;margin:14px auto 26px;max-width:34em}
+</style>
+<section class="band end"><div class="wrap">
+  <h2 data-t="eT">רוצים לראות איך היא עונה ללקוחות שלכם?</h2>
+  <p data-t="eP">שלחו הודעה ונכין לכם גרסת ניסיון עם השם והשעות של העסק, בחינם.</p>
+  <a class="btn main" id="ctaEnd" href="https://wa.me/972544027682" data-t="eB">דברו איתנו בוואטסאפ</a>
+</div></section>
+
+<style>
+.foot{padding-block:40px;font-size:15px;color:var(--muted)}
+.foot .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+.foot b{color:var(--ink);display:block;margin-bottom:6px}
+.foot a{text-decoration:none}
+.legal{border-top:1px solid var(--line);margin-top:28px;padding-top:20px;grid-column:1/-1;font-size:14px}
+#privacy h3{font-size:17px;color:var(--ink);margin:0 0 6px}
+@media(max-width:700px){.foot .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="foot"><div class="wrap">
+  <div><b dir="ltr" style="text-align:right">ReplAI</b><span data-t="fa">מזכירה חכמה עם AI לעסקים עם תורים.</span></div>
+  <div><b data-t="fb">יצירת קשר</b><span dir="ltr">WhatsApp / Tel: +972 54-402-7682</span><br><span dir="ltr">liorrubinismajovich@gmail.com</span></div>
+  <div><b data-t="fc">פרטי העסק</b><span data-t="fd">רובין איצמחוביץ ליאור (עוסק פטור)</span><br><span data-t="fe">שד׳ אבא אבן 25, הרצליה</span></div>
+  <div class="legal" id="privacy">
+    <h3 data-t="prT">מדיניות פרטיות</h3>
+    <p data-t="prP">ReplAI מעבדת את ההודעות שלקוחות שולחים לעסק בוואטסאפ רק כדי לענות להם ולקבוע תורים בשם העסק. איננו מוכרים מידע ואיננו משתמשים בו לפרסום. השיחות נשמרות רק כל עוד הן נחוצות למתן השירות, ובעל העסק יכול לבקש למחוק אותן בכל עת בפנייה לכתובת המייל שלמעלה.</p>
+    <p style="margin-top:12px">© 2026 ReplAI</p>
+  </div>
+</div></footer>
+
+<script>
+{
+const EN={nav1:"How it works",nav2:"Features",nav3:"Pricing",nav4:"FAQ",h1:"A smart receptionist in your business WhatsApp. ",h1b:"Always answers, books on its own.",lead:"ReplAI answers your customers on WhatsApp the moment they write, even when you are busy or closed. It offers free slots, books the appointment and sends you a summary.",cta1:"Get a free demo for your business",cta2:"How it works",c1:"Answers 24/7",c2:"6 languages",c3:"Keep your own WhatsApp",biz:"Your salon",online:"AI receptionist · replies instantly",sample:"Sample conversation",howT:"Ready to work within a day",howS:"No new app to learn and no new number. ReplAI connects to the WhatsApp Business you already use.",s1t:"Tell us about your business",s1p:"Hours, services, how long each takes and prices. A 10-minute call.",s2t:"Connect your WhatsApp",s2p:"Open a link, log in with Facebook and scan a QR code from the WhatsApp Business app.",s3t:"It starts answering",s3p:"Every message gets an instant reply. You see everything and can step in any time.",fT:"What the receptionist does for you",f1t:"Answers at any hour",f1p:"At night, on Shabbat, mid-haircut. Customers get a reply in seconds instead of going elsewhere.",f2t:"Books appointments",f2p:"Offers free slots within your hours, asks for a name and confirms the booking.",f3t:"Sends you a summary",f3p:"For every new booking: name, service, time and whether it is urgent.",f4t:"Speaks 6 languages",f4p:"Hebrew, English, Russian, Arabic, Spanish and French. Replies in the customer's language.",f5t:"Never makes things up",f5p:"Prices and services only as you set them. Anything it doesn't know goes to you.",f6t:"Same number, same app",f6p:"Keep using WhatsApp Business as usual and see every conversation.",pT:"Simple pricing",pS:"No annual commitment. Prices are final (VAT-exempt business).",p1t:"Barbers, salons and beauty",pm:"/month",p1i:"One-time setup ₪990",pa:"24/7 WhatsApp replies",pb:"Booking + owner summary",pc:"6 languages",p2t:"Dental clinics and practices",pm2:"/month",p2i:"One-time setup ₪2,500",pd:"Everything in the basic plan",pe:"Urgent-case detection",pf:"Tuned to your treatments",found:"First three businesses: free setup and the first month free.",qT:"FAQ",q1:"Do I need a new number or app?",a1:"No. ReplAI connects to your existing WhatsApp Business number and you keep using the app as usual.",q2:"What if a customer wants a person?",a2:"You see every conversation and can jump in at any moment. Whatever it doesn't know, it passes to you.",q3:"What do I need to start?",a3:"An active WhatsApp Business account, a Facebook account to connect, and your services, prices and hours.",q4:"Can I try before paying?",a4:"Yes. Message us and we'll prepare a demo with your business name and hours.",eT:"Want to see how it answers your customers?",eP:"Message us and we'll prepare a free demo with your business name and hours.",eB:"Chat with us on WhatsApp",fa:"AI receptionist for appointment-based businesses.",fb:"Contact",fc:"Business details",fd:"Lior Rubin Ismajovich (sole proprietor)",fe:"25 Abba Even Blvd, Herzliya, Israel",prT:"Privacy policy",prP:"ReplAI processes the WhatsApp messages customers send to a business only to reply to them and book appointments on the business's behalf. We do not sell data or use it for advertising. Conversations are kept only as long as needed to provide the service, and the business owner can ask to delete them at any time via the email above."};
+const els=[...document.querySelectorAll('[data-t]')];
+const HE={};els.forEach(e=>{HE[e.dataset.t]=e.textContent});
+const msg={he:"שלום, הגעתי מהאתר של ReplAI ואשמח לגרסת ניסיון לעסק שלי",en:"Hi, I found ReplAI's website and would like a demo for my business"};
+let cur="he";
+const setLang=l=>{cur=l;const T=l==="en"?EN:HE;els.forEach(e=>{if(T[e.dataset.t]!=null)e.textContent=T[e.dataset.t]});document.documentElement.lang=l;document.documentElement.dir=l==="en"?"ltr":"rtl";document.getElementById('lang').textContent=l==="en"?"עברית":"English";const u="https://wa.me/972544027682?text="+encodeURIComponent(msg[l]);document.getElementById('ctaTop').href=u;document.getElementById('ctaEnd').href=u;try{localStorage.setItem('replai-lang',l)}catch(e){}};
+document.getElementById('lang').addEventListener('click',()=>setLang(cur==="he"?"en":"he"));
+let saved="he";try{saved=localStorage.getItem('replai-lang')||"he"}catch(e){}
+setLang(saved);
+}
+</script>
+</body>
+</html>
