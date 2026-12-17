@@ -1,328 +1,420 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ReplAI · AI receptionist for WhatsApp</title>
-<meta name="claude:search" content="Landing page for ReplAI, an AI receptionist that answers WhatsApp messages and books appointments for barbershops, salons and clinics. Visitors switch between six languages and scroll to watch a sample chat booking unfold inside a phone. Navy, white and gray design with features, free demo offer, FAQ and contact.">
-<meta name="description" content="ReplAI answers your customers on WhatsApp in seconds, 24/7, and books appointments for you. Hebrew, English, Russian, Arabic, Spanish and French.">
-<meta property="og:title" content="ReplAI · AI receptionist for WhatsApp">
-<meta property="og:description" content="Every message answered. Every slot booked.">
+<meta name="description" content="ReplAI answers your customers on WhatsApp in seconds, day and night, and books their appointments.">
+<meta name="theme-color" content="#0A1233">
 <link rel="icon" href="favicon.png">
+<meta property="og:title" content="ReplAI · AI receptionist for WhatsApp">
+<meta property="og:image" content="https://replai.company/how-it-works.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Heebo:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Onest:wght@400;500;600;700&family=Heebo:wght@400;500;700;800;900&family=Noto+Kufi+Arabic:wght@600;800&family=Noto+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0B1B33;--navy2:#13294D;--navy3:#1C3763;--ink:#0B1B33;--muted:#5B6B82;--line:#E3E8F0;--soft:#F4F6FA;--acc:#6E8FD0;--acc2:#A9C1EE;--white:#fff;--r:22px}
-*{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth}
-body{font-family:Inter,Heebo,'Noto Sans Arabic',system-ui,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.55}
-html[lang=he] body{font-family:Heebo,Inter,system-ui,sans-serif}
-html[lang=ar] body{font-family:'Noto Sans Arabic',Inter,system-ui,sans-serif}
+:root{
+  --night:#0A1233;--night2:#111B48;--deep:#070C24;
+  --ink:#EEF0FA;--muted:#9AA3C7;--line:rgba(238,240,250,.12);
+  --peri:#8FA2FF;--peri2:#C6CFFF;--amber:#FFB24A;--wa:#25D366;
+  --disp:'Unbounded',system-ui,sans-serif;--body:'Onest',system-ui,sans-serif;
+  --r:22px;--max:1180px;
+}
+html[lang=he]{--disp:'Heebo',sans-serif;--body:'Heebo',sans-serif}
+html[lang=ar]{--disp:'Noto Kufi Arabic',sans-serif;--body:'Noto Sans Arabic',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--ink);font:400 17px/1.6 var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+img,video{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:8px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.04;letter-spacing:-.02em}
+html[lang=he] h1,html[lang=he] h2,html[lang=ar] h1,html[lang=ar] h2{letter-spacing:0;line-height:1.12}
+h2{font-size:clamp(30px,4.6vw,56px);max-width:18ch}
+p.sub{color:var(--muted);font-size:19px;max-width:56ch;margin-top:18px}
 .ltr{direction:ltr;unicode-bidi:isolate}
-/* header */
-header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
-header.solid{background:rgba(11,27,51,.86);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
-.bar{display:flex;align-items:center;gap:28px;height:72px}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;font:800 22px Inter;letter-spacing:-.4px}
-.mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(145deg,#1C3763,#0B1B33);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);display:grid;place-items:center;font:800 19px Inter;color:#fff}
-.mark i{font-style:normal;color:var(--acc2)}
-nav.links{display:flex;gap:26px;margin-inline-start:auto}
-nav.links a{color:#C9D3E3;font-weight:500;font-size:15px;transition:color .2s}
-nav.links a:hover{color:#fff}
-.lang{position:relative}
-.lang button{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:8px 14px;font:600 14px Inter;cursor:pointer}
-.lang ul{position:absolute;top:calc(100% + 8px);inset-inline-end:0;list-style:none;padding:6px;background:#fff;border-radius:14px;box-shadow:0 20px 50px rgba(11,27,51,.25);min-width:170px;display:none}
-.lang.open ul{display:block}
-.lang li button{width:100%;justify-content:space-between;background:none;border:0;color:var(--ink);border-radius:10px;padding:10px 12px;font-weight:500}
-.lang li button:hover,.lang li button[aria-current=true]{background:var(--soft)}
-.lang li small{color:var(--muted);font-weight:600}
-.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;font-weight:700;font-size:16px;padding:14px 24px;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0;white-space:nowrap}
-.btn:hover{transform:translateY(-2px)}
-.btn.w{background:#fff;color:var(--navy);box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.btn.n{background:var(--navy);color:#fff;box-shadow:0 10px 30px rgba(11,27,51,.25)}
-.btn.g{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28)}
-.btn.sm{padding:10px 18px;font-size:14px}
-.btn svg{width:18px;height:18px}
-html[dir=rtl] .btn svg.arr{transform:scaleX(-1)}
-.menu{display:none;background:none;border:0;color:#fff;cursor:pointer}
-/* hero */
-.hero{position:relative;background:var(--navy);color:#fff;overflow:hidden;padding:140px 0 90px}
-.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(700px 500px at 85% 30%,rgba(110,143,208,.35),transparent 60%),radial-gradient(600px 500px at 5% 90%,rgba(44,90,168,.4),transparent 60%)}
-.hero:after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 75%)}
-.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
-.badge{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 14px 7px 8px;font-size:14px;font-weight:600;color:#DCE5F5}
-html[dir=rtl] .badge{padding:7px 8px 7px 14px}
-.badge b{background:#22C55E;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 5px rgba(34,197,94,.2)}
-h1{font-size:clamp(40px,5.6vw,68px);line-height:1.04;letter-spacing:-2px;font-weight:800;margin:22px 0 22px}
-html[lang=he] h1,html[lang=ar] h1{letter-spacing:-.5px;line-height:1.12}
-h1 span{display:block;background:linear-gradient(90deg,#A9C1EE,#E8EEFA);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:19px;color:#C9D3E3;max-width:560px}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
-.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;color:#C9D3E3;font-size:15px;font-weight:500}
-.trust span{display:flex;align-items:center;gap:8px}
-.trust svg{width:18px;height:18px;color:var(--acc2)}
-/* phone */
-.phone{position:relative;width:340px;margin:0 auto;aspect-ratio:9/18.5;border-radius:48px;background:linear-gradient(145deg,#2A2D33,#0B0C0E);padding:10px;box-shadow:0 50px 100px rgba(0,0,0,.5),inset 0 0 0 2px #3A3E46;transform:rotate(-2deg)}
-html[dir=rtl] .phone{transform:rotate(2deg)}
-.screen{position:relative;height:100%;border-radius:39px;overflow:hidden;background:#EFEAE2}
-.screen:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#D9D2C5 1.4px,transparent 1.4px);background-size:20px 20px;opacity:.6}
-.island{position:absolute;top:10px;left:50%;width:96px;height:28px;margin-left:-48px;background:#000;border-radius:20px;z-index:3}
-.chead{position:relative;z-index:2;background:#F6F6F6;border-bottom:1px solid #DDD;padding:48px 16px 12px;display:flex;align-items:center;gap:10px}
-.av{width:38px;height:38px;border-radius:50%;background:var(--navy);display:grid;place-items:center;color:#fff;font-size:18px}
-.chead b{display:block;font-size:15px;color:#111}
-.chead small{font-size:12px;color:#22A06B;font-weight:600}
-.msgs{position:relative;z-index:2;padding:14px 12px;display:flex;flex-direction:column;gap:8px}
-.m{max-width:82%;padding:8px 12px 6px;border-radius:14px;font-size:14px;line-height:1.38;color:#111B21;box-shadow:0 1px 1px rgba(0,0,0,.08);opacity:0;transform:translateY(8px) scale(.96);transition:all .35s cubic-bezier(.2,.9,.3,1.3)}
-.m.show{opacity:1;transform:none}
-.m.in{background:#fff;align-self:flex-start;border-start-start-radius:4px}
-.m.out{background:#D9FDD3;align-self:flex-end;border-start-end-radius:4px}
-.m em{display:block;font-style:normal;font-size:10.5px;font-weight:700;color:#2F5BA6;margin-bottom:2px}
-.m i{display:block;text-align:end;font-style:normal;font-size:10px;color:#667781;margin-top:2px}
-.typing{align-self:flex-end;background:#D9FDD3;border-radius:14px;padding:10px 14px;display:none;gap:4px}
-.typing.show{display:flex}
-.typing span{width:7px;height:7px;border-radius:50%;background:#5E8F67;animation:b 1s infinite}
-.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
-@keyframes b{0%,60%,100%{transform:none}30%{transform:translateY(-5px)}}
-.booked{position:absolute;z-index:4;left:50%;bottom:22px;transform:translate(-50%,20px) scale(.9);opacity:0;background:#fff;border-radius:999px;padding:8px 16px 8px 8px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--navy);box-shadow:0 14px 30px rgba(0,0,0,.18);transition:all .4s cubic-bezier(.2,.9,.3,1.3);white-space:nowrap}
-html[dir=rtl] .booked{padding:8px 8px 8px 16px}
-.booked.show{opacity:1;transform:translate(-50%,0) scale(1)}
-.booked b{width:28px;height:28px;border-radius:50%;background:#22C55E;display:grid;place-items:center}
-.float{position:absolute;z-index:2;background:rgba(255,255,255,.95);color:var(--navy);border-radius:16px;padding:12px 16px;box-shadow:0 20px 50px rgba(0,0,0,.3);font-size:13px;font-weight:600;display:flex;gap:10px;align-items:center}
-.float .ic{width:34px;height:34px;border-radius:10px;background:var(--navy);display:grid;place-items:center;color:#fff;font-weight:800}
-.f1{top:18%;inset-inline-start:-6%}.f2{bottom:16%;inset-inline-end:-8%}
-.pw{position:relative}
-/* sections */
-section{padding:110px 0}
-.k{display:inline-block;font-size:13px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
-html[lang=he] .k,html[lang=ar] .k{letter-spacing:0}
-h2{font-size:clamp(30px,3.6vw,46px);line-height:1.1;letter-spacing:-1.2px;font-weight:800;max-width:720px}
-html[lang=he] h2,html[lang=ar] h2{letter-spacing:-.3px}
-.sub{color:var(--muted);font-size:18px;max-width:640px;margin-top:16px}
-.center{text-align:center}.center h2,.center .sub{margin-inline:auto}
-.for{position:relative;z-index:2;background:#fff;padding:34px 0;border-bottom:1px solid var(--line)}
-.for .wrap{display:flex;align-items:center;gap:26px;flex-wrap:wrap;justify-content:center}
-.for p{color:var(--muted);font-weight:600;font-size:15px}
-.tags{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.tags span{background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;color:var(--navy2)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
-.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px 30px;transition:transform .3s,box-shadow .3s}
-.step:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(11,27,51,.08)}
-.num{font:800 15px Inter;color:#fff;background:var(--navy);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:22px}
-.step h3,.feat h3{font-size:20px;letter-spacing:-.3px;margin-bottom:8px}
-.step p,.feat p{color:var(--muted);font-size:16px}
-.bg-soft{background:var(--soft)}
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px}
-.feat{background:#fff;border-radius:var(--r);padding:30px;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
-.feat:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(11,27,51,.08)}
-.fi{width:48px;height:48px;border-radius:14px;background:linear-gradient(145deg,#1C3763,#0B1B33);display:grid;place-items:center;margin-bottom:20px;color:var(--acc2)}
-.fi svg{width:24px;height:24px}
-/* demo */
-.demo{position:relative;background:var(--navy);color:#fff;border-radius:32px;padding:64px;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;overflow:hidden}
-.demo:before{content:"";position:absolute;inset:0;background:radial-gradient(500px 400px at 90% 10%,rgba(110,143,208,.35),transparent 60%)}
-.demo>*{position:relative}
-.demo h2{color:#fff}.demo .sub{color:#C9D3E3}
-.demo .k{color:var(--acc2)}
-.checks{list-style:none;padding:0;margin:26px 0 32px;display:grid;gap:12px}
-.checks li{display:flex;gap:12px;align-items:center;font-weight:500;color:#E3EAF6}
-.checks b{flex:none;width:24px;height:24px;border-radius:50%;background:rgba(169,193,238,.18);display:grid;place-items:center;color:var(--acc2)}
-.dcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:28px;backdrop-filter:blur(8px)}
-.dcard .top{display:flex;align-items:center;gap:14px}
-.dcard .top .mark{width:52px;height:52px;border-radius:14px;font-size:26px}
-.dcard .ok{margin-inline-start:auto;background:#22C55E;color:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700}
-.dcard .row{margin-top:18px;height:12px;border-radius:6px;background:rgba(255,255,255,.12)}
-.dcard .row.s{width:60%}.dcard .row.m2{width:80%}
-.dcard .bub{margin-top:20px;background:#D9FDD3;color:#111B21;border-radius:14px;padding:12px 14px;font-size:14px;width:85%;margin-inline-start:auto}
-/* languages */
-.langs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px}
-.lc{border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px;background:#fff}
-.lc .nm{display:flex;justify-content:space-between;align-items:center;font-weight:700}
-.lc .nm small{font:700 12px Inter;color:var(--acc);background:var(--soft);border-radius:6px;padding:3px 7px}
-.lc .say{background:#D9FDD3;border-radius:14px;border-start-end-radius:4px;padding:10px 14px;font-size:15px;align-self:flex-end;max-width:90%}
-/* faq */
-.faq{max-width:820px;margin:48px auto 0;display:grid;gap:12px}
-details{border:1px solid var(--line);border-radius:18px;padding:0 24px;background:#fff;transition:box-shadow .2s}
-details[open]{box-shadow:0 16px 40px rgba(11,27,51,.07)}
-summary{list-style:none;cursor:pointer;padding:22px 0;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px;align-items:center}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";font:400 26px Inter;color:var(--acc);transition:transform .2s}
-details[open] summary:after{transform:rotate(45deg)}
-details p{color:var(--muted);padding-bottom:22px}
-/* end */
-.end{background:var(--navy);color:#fff;text-align:center;position:relative;overflow:hidden}
-.end:before{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 50% 0%,rgba(110,143,208,.35),transparent 65%)}
-.end .wrap{position:relative}
-.end h2{color:#fff;margin:0 auto}
-.end .sub{color:#C9D3E3;margin:16px auto 34px}
-footer{background:#07122A;color:#9AA8BF;padding:56px 0 34px;font-size:14px}
-.fgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
-footer h4{color:#fff;font-size:14px;margin-bottom:12px}
-footer p{margin-bottom:6px}
-footer .brand{margin-bottom:12px}
-.pr{margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;line-height:1.7}
-.pr h4{margin-bottom:6px}
-.copy{margin-top:20px;font-size:13px;color:#6B7A93}
-/* reveal */
-.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.rv.in{opacity:1;transform:none}
 
-.hgrid{grid-template-columns:1fr;justify-items:center;text-align:center}
-.hc{max-width:860px;display:flex;flex-direction:column;align-items:center}
-.hc .lead{margin-inline:auto}.hc .ctas,.hc .trust{justify-content:center}
-.hint{margin-top:56px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#9FB0CC;font-size:13px;font-weight:600}
-.hint svg{animation:bob 1.6s infinite}
-@keyframes bob{50%{transform:translateY(6px)}}
-.story{background:var(--soft);padding:110px 0 90px}
-.track{position:relative;height:430vh}
-.stick{position:sticky;top:72px;height:calc(100vh - 72px);height:calc(100svh - 72px);display:flex;align-items:center;overflow:hidden}
-.sgrid{display:grid;grid-template-columns:1fr auto;gap:80px;align-items:center;width:100%}
-.caps{display:flex;gap:28px;align-items:stretch}
-.bars{display:flex;flex-direction:column;gap:8px;padding:6px 0}
-.bars i{width:4px;flex:1;min-height:40px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
-.bars i:after{content:"";position:absolute;inset:0;background:var(--navy);transform:scaleY(var(--f,0));transform-origin:top}
-.cbox{position:relative;flex:1;min-height:240px}
-.cp{position:absolute;inset:0;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s;pointer-events:none}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:16px 26px;font:600 17px var(--body);cursor:pointer;border:0;transition:transform .2s,box-shadow .2s,background .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.wa{background:var(--amber);color:#1B1300;box-shadow:0 10px 40px -10px rgba(255,178,74,.7)}
+.btn.wa:hover{transform:translateY(-2px);box-shadow:0 16px 50px -10px rgba(255,178,74,.85)}
+.btn.ghost{color:var(--ink);border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.btn.ghost:hover{background:rgba(255,255,255,.09)}
+.btn.sm{padding:10px 18px;font-size:15px}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+header.solid{background:rgba(10,18,51,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:var(--line)}
+.bar{display:flex;align-items:center;gap:28px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font:800 21px 'Unbounded',sans-serif;letter-spacing:-.02em;direction:ltr}
+.mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(140deg,var(--peri),#5B6CF0);color:#fff;font:800 17px 'Unbounded',sans-serif;position:relative}
+.mark i{position:absolute;bottom:5px;inset-inline-end:6px;width:6px;height:6px;border-radius:50%;background:var(--amber);font-size:0}
+nav.links{display:flex;gap:26px;margin-inline-start:auto;font-size:15px;color:var(--muted)}
+nav.links a:hover{color:var(--ink)}
+.lang{position:relative}
+.lang>button{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 14px;font:600 14px var(--body);cursor:pointer}
+.lang>button svg{width:16px;height:16px}
+.lang ul{position:absolute;top:calc(100% + 8px);inset-inline-end:0;list-style:none;padding:6px;background:var(--night2);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 60px rgba(0,0,0,.45);min-width:180px;display:none}
+.lang.open ul{display:block}
+.lang li button{width:100%;display:flex;justify-content:space-between;gap:12px;background:none;border:0;color:var(--ink);border-radius:10px;padding:10px 12px;font:500 15px var(--body);cursor:pointer}
+.lang li button:hover,.lang li button[aria-current=true]{background:rgba(143,162,255,.14)}
+.lang li small{color:var(--muted);font-weight:600}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden;isolation:isolate}
+#sky{position:absolute;inset:0;z-index:-2;width:100%;height:100%}
+.hero::before{content:"";position:absolute;z-index:-1;width:900px;height:900px;inset-inline-end:-240px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(143,162,255,.28),rgba(143,162,255,0) 62%)}
+.hgrid{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;width:100%}
+.badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);border-radius:999px;padding:7px 14px 7px 10px;font-size:14px;color:var(--peri2)}
+.badge b{width:8px;height:8px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 4px rgba(37,211,102,.18);animation:pulse 2.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(37,211,102,0)}}
+h1{font-size:clamp(42px,6.6vw,88px);margin:26px 0 24px}
+h1 span{display:block}
+h1 .l2{color:transparent;-webkit-text-stroke:1.5px var(--peri2);paint-order:stroke}
+html[lang=he] h1 .l2,html[lang=ar] h1 .l2{-webkit-text-stroke:1.2px var(--peri2)}
+.lead{font-size:20px;color:var(--muted);max-width:50ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;font-size:15px;color:var(--muted)}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust svg{width:18px;height:18px;color:var(--amber)}
+
+/* phone */
+.stage{position:relative;display:grid;place-items:center;perspective:1600px}
+.stage::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(143,162,255,.35),rgba(143,162,255,0) 65%);z-index:-1}
+.phone{width:312px;height:640px;border-radius:54px;padding:4px;position:relative;text-align:start;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(145deg,#8A93B8 0%,#3B4263 18%,#1C2140 50%,#3B4263 82%,#9AA3C7 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.18) inset,0 70px 120px -40px rgba(0,0,0,.85),0 30px 60px -30px rgba(0,0,0,.7)}
+.phone::before,.phone::after{content:"";position:absolute;width:4px;border-radius:2px;background:#4A5277}
+.phone::before{inset-inline-start:-3px;top:150px;height:62px;box-shadow:0 80px 0 #4A5277}
+.phone::after{inset-inline-end:-3px;top:180px;height:90px}
+.bezel{width:100%;height:100%;border-radius:50px;padding:9px;background:#05070F}
+.screen{width:100%;height:100%;border-radius:42px;overflow:hidden;position:relative;display:flex;flex-direction:column;direction:inherit;
+  background-color:#0B141A;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.045' stroke-width='1.4' stroke-linecap='round'%3E%3Ccircle cx='18' cy='20' r='7'/%3E%3Cpath d='M60 12l8 8M68 12l-8 8M40 52q6-8 12 0t12 0M14 70h14M21 63v14M70 64a8 8 0 1 0 0 .1'/%3E%3C/g%3E%3C/svg%3E")}
+.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:92px;height:27px;border-radius:20px;background:#000;z-index:7}
+.sbar{position:absolute;top:0;left:0;right:0;height:44px;display:flex;justify-content:space-between;align-items:center;padding:4px 26px 0 30px;font:600 13.5px -apple-system,'Onest',sans-serif;color:#fff;z-index:6;direction:ltr}
+.sbar svg{height:11px;width:auto;margin-inline-start:5px}
+.chead{display:flex;align-items:center;gap:9px;padding:48px 12px 10px;background:#1F2C34;color:#E9EDEF;direction:inherit}
+.chead .back{width:18px;height:18px;color:#AEBAC1;flex:none}
+html[dir=rtl] .chead .back{transform:scaleX(-1)}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(140deg,var(--amber),#FF7A59);display:grid;place-items:center;font-size:17px;flex:none}
+.chead>div:not(.ico){min-width:0}.chead b{display:block;font:600 15px/1.2 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chead small{font-size:12px;color:#8696A0}
+.chead .ico{margin-inline-start:auto;display:flex;gap:16px;color:#AEBAC1}
+.chead .ico svg{width:19px;height:19px}
+.msgs{flex:1;display:flex;flex-direction:column;gap:6px;padding:12px 10px;overflow:hidden;justify-content:flex-end}
+.daypill{align-self:center;background:#182229;color:#8696A0;font:500 12px var(--body);padding:5px 12px;border-radius:8px;margin-bottom:6px;direction:ltr}
+.m{max-width:82%;padding:6px 9px 5px;border-radius:9px;font:400 14px/1.36 var(--body);color:#E9EDEF;display:none;box-shadow:0 1px 1px rgba(0,0,0,.25);text-align:start}
+.m.on{display:block;animation:pop .38s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}}
+.typing.on{animation:pop .3s ease-out}
+.m.in{background:#202C33;align-self:flex-start;border-start-start-radius:2px}
+.m.out{background:#005C4B;align-self:flex-end;border-start-end-radius:2px}
+.m em{display:block;font-style:normal;font-size:11px;font-weight:700;color:#7FE3C2;margin-bottom:1px}
+.m i{display:block;font-style:normal;font-size:10.5px;color:#9FC9BE;text-align:end;margin-top:1px}
+.m.in i{color:#8696A0}
+.typing{align-self:flex-end;background:#005C4B;border-radius:9px;padding:9px 12px;display:none;gap:4px}
+.typing.on{display:flex}
+.typing span{width:6px;height:6px;border-radius:50%;background:#9FC9BE;animation:dot 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dot{40%{transform:translateY(-4px);opacity:1}0%,80%,100%{opacity:.5}}
+.inputbar{display:flex;align-items:center;gap:6px;padding:6px 8px 22px;direction:ltr}
+.inputbar .fld{flex:1;height:40px;border-radius:20px;background:#1F2C34;display:flex;align-items:center;gap:10px;padding:0 12px;color:#8696A0}
+.inputbar .fld svg{width:19px;height:19px}
+.inputbar .fld i{flex:1}
+.inputbar .mic{width:40px;height:40px;border-radius:50%;background:#00A884;display:grid;place-items:center;color:#fff;flex:none}
+.inputbar .mic svg{width:18px;height:18px}
+.home{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:110px;height:4px;border-radius:3px;background:rgba(255,255,255,.75);z-index:6}
+.chip{position:absolute;display:flex;align-items:center;gap:12px;background:rgba(17,27,72,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:18px;padding:12px 16px;font-size:14px;text-align:start;box-shadow:0 20px 50px -15px rgba(0,0,0,.6);opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s;z-index:8;white-space:nowrap}
+.chip.on{opacity:1;transform:none}
+.chip b{display:block;font-size:14px}
+.chip small{color:var(--muted);font-size:12.5px}
+.chip .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+.chip.c1{inset-inline-start:-118px;top:118px}
+.chip.c1 .ic{background:var(--wa);color:#05210F}
+.chip.c2{inset-inline-end:-104px;bottom:150px}
+.chip.c2 .ic{background:var(--amber);color:#1B1300}
+@keyframes float{50%{transform:translateY(-10px)}}
+.floaty{animation:float 7s ease-in-out infinite}
+
+/* marquee */
+.for{border-block:1px solid var(--line);padding:22px 0;overflow:hidden;background:var(--deep)}
+.for p{text-align:center;color:var(--muted);font-size:14px;margin-bottom:14px}
+.mq{display:flex;width:max-content;animation:mq 38s linear infinite;direction:ltr}
+.mq span{font:700 clamp(22px,3vw,34px) var(--disp);padding:0 26px;white-space:nowrap;color:var(--peri2);display:flex;align-items:center;gap:52px}
+.mq span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--amber)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* story: night to dawn */
+section{position:relative}
+.story-head{padding:130px 0 40px;text-align:center}
+.story-head h2{margin:0 auto}
+.story-head p.sub{margin-inline:auto}
+.track{height:420vh;position:relative}
+.stick{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
+.sky2{position:absolute;inset:0;z-index:-1;transition:background .2s linear}
+.sgrid{display:grid;grid-template-columns:1fr auto;gap:70px;align-items:center;width:100%}
+.clock{font:800 clamp(64px,10vw,140px)/1 'Unbounded',sans-serif;letter-spacing:-.04em;direction:ltr;text-align:start;color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:28px}
+html[dir=rtl] .clock{text-align:right}
+.clock small{display:block;font:500 15px var(--body);letter-spacing:0;color:var(--muted);margin-top:10px}
+.caps{position:relative;min-height:190px}
+.cp{position:absolute;inset:0;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s}
 .cp.on{opacity:1;transform:none}
-.cn{font:800 14px Inter;color:var(--acc);letter-spacing:1px}
-.cp h3{font-size:clamp(28px,3.2vw,42px);line-height:1.1;letter-spacing:-1px;margin:10px 0 14px}
-html[lang=he] .cp h3,html[lang=ar] .cp h3{letter-spacing:-.2px}
-.cp p{font-size:19px;color:var(--muted);max-width:460px}
-.sp{transform:none!important;width:330px}
-.smx{position:absolute!important;inset:96px 0 0;justify-content:flex-end;padding-bottom:70px!important;overflow:hidden}
-.smx .m{display:none}
-.smx .m.show{display:block;animation:pin .4s cubic-bezier(.2,.9,.3,1.3) both}
-@keyframes pin{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:none}}
-.smx .typing{display:none}.smx .typing.show{display:flex;animation:pin .3s both}
-.notif{position:absolute;z-index:5;top:44px;left:10px;right:10px;background:rgba(255,255,255,.97);border-radius:20px;padding:12px;display:flex;gap:10px;align-items:center;box-shadow:0 18px 40px rgba(11,27,51,.25);transform:translateY(-160%);transition:transform .55s cubic-bezier(.2,.9,.3,1.2)}
-.notif.show{transform:none}
-.notif .mark{width:42px;height:42px;flex:none}
-.notif small{display:block;font-size:11px;color:#6B7280;font-weight:600}
-.notif b{display:block;font-size:15px;color:var(--navy)}
-.notif div>span{font-size:13px;color:#374151;font-weight:500}
-@media(max-width:960px){
- .story{padding-top:80px}
- .sgrid{grid-template-columns:1fr;gap:16px;justify-items:center}
- .caps{order:2;width:100%;max-width:520px;text-align:center}.bars{display:none}
- .cbox{min-height:150px}.cp h3{font-size:24px;margin:4px 0 6px}.cp p{font-size:15px;margin-inline:auto}
- .phone.sp{width:min(92vw,370px);aspect-ratio:auto;height:calc(100vh - 72px - 196px);height:calc(100svh - 72px - 196px);max-height:700px;min-height:430px;border-radius:44px}
- .phone.sp .screen{border-radius:35px}
- .smx .m{font-size:15.5px;max-width:85%}
- .smx{inset:90px 0 0!important;padding-bottom:64px!important}
- .notif b{font-size:16px}
- .stick{align-items:flex-start;padding-top:14px}
+.cp .n{font:700 15px 'Unbounded',sans-serif;color:var(--amber)}
+.cp h3{font-size:clamp(26px,3.2vw,40px);margin:10px 0 12px}
+.cp p{color:var(--muted);font-size:19px;max-width:40ch}
+.prog{display:flex;gap:8px;margin-top:36px}
+.prog i{height:4px;flex:1;max-width:70px;border-radius:4px;background:var(--line);overflow:hidden;position:relative}
+.prog i b{position:absolute;inset:0;background:var(--amber);transform-origin:left;transform:scaleX(0)}
+html[dir=rtl] .prog i b{transform-origin:right}
+.sphone{transform:none}
+.booked{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.6);background:var(--wa);color:#05210F;border-radius:20px;padding:16px 22px;font-weight:700;display:flex;align-items:center;gap:10px;opacity:0;transition:.45s cubic-bezier(.2,.9,.3,1.3);z-index:5;white-space:nowrap;box-shadow:0 20px 60px rgba(37,211,102,.45)}
+.booked.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.notif{position:absolute;top:44px;left:12px;right:12px;background:rgba(240,242,250,.96);color:#0A1233;border-radius:20px;padding:12px 14px;display:flex;gap:12px;align-items:center;transform:translateY(-140%);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.2),opacity .3s;z-index:6;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.notif.on{transform:none;opacity:1}
+.notif small{display:block;font-size:11.5px;color:#5A6488}
+.notif b{display:block;font-size:14px}
+.notif span:last-child{font-size:13px;color:#2B355E}
+
+/* bento features */
+.feats-sec{padding:90px 0 120px;background:linear-gradient(180deg,#2B2150 0%,var(--night) 30%)}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:56px}
+.cell{position:relative;border:1px solid var(--line);border-radius:28px;padding:30px;background:rgba(255,255,255,.025);overflow:hidden}
+.cell::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),rgba(143,162,255,.14),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.cell:hover::before{opacity:1}
+.cell h3{font-size:22px;margin-bottom:10px;line-height:1.2}
+.cell p{color:var(--muted);font-size:16px}
+.cell .fi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(143,162,255,.12);color:var(--peri2);margin-bottom:22px}
+.cell .fi svg{width:24px;height:24px}
+.b1{grid-column:span 4;min-height:300px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.b2{grid-column:span 2}
+.b3{grid-column:span 2}
+.b4{grid-column:span 4}
+.b5{grid-column:span 3}
+.b6{grid-column:span 3}
+.dial{width:190px;height:190px;position:relative;direction:ltr}
+.dial svg{width:100%;height:100%}
+.dial .hand{transform-origin:95px 95px;animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dial b{position:absolute;inset:0;display:grid;place-items:center;font:800 34px 'Unbounded',sans-serif}
+.greets{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.greets span{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:14.5px;background:rgba(255,255,255,.03);transition:background .3s,border-color .3s,color .3s}
+.greets span.on{background:var(--peri);border-color:var(--peri);color:#0A1233}
+
+/* how */
+.how{padding:120px 0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:64px;position:relative}
+.steps::before{content:"";position:absolute;top:27px;inset-inline:28px;height:2px;background:linear-gradient(90deg,var(--amber),var(--peri),transparent)}
+html[dir=rtl] .steps::before{background:linear-gradient(-90deg,var(--amber),var(--peri),transparent)}
+.step .num{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--night);border:2px solid var(--amber);font:700 18px 'Unbounded',sans-serif;color:var(--amber);position:relative;margin-bottom:26px}
+.step h3{font-size:22px;margin-bottom:10px;line-height:1.2}
+.step p{color:var(--muted)}
+
+/* video */
+.vid{padding:40px 0 120px;text-align:center}
+.vid h2{margin:0 auto 40px}
+.vframe{max-width:900px;margin:0 auto;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 50px 120px -40px rgba(143,162,255,.45)}
+.vframe video{width:100%;aspect-ratio:16/9;background:#000}
+
+/* demo */
+.demo{padding:40px 0 120px}
+.dbox{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;border-radius:36px;padding:64px;background:linear-gradient(135deg,#1A2560,#2B2150);border:1px solid var(--line);position:relative;overflow:hidden}
+.dbox::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;inset-inline-end:-120px;bottom:-180px;background:radial-gradient(circle,rgba(255,178,74,.35),transparent 65%)}
+.checks{list-style:none;margin:28px 0 34px;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:center;font-size:17px}
+.checks b{width:26px;height:26px;border-radius:50%;background:rgba(37,211,102,.18);color:var(--wa);display:grid;place-items:center;font-size:14px;flex:none}
+.dcard{position:relative;z-index:1;background:var(--night);border:1px solid var(--line);border-radius:26px;padding:24px;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.dcard .top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.dcard .ok{margin-inline-start:auto;width:30px;height:30px;border-radius:50%;background:var(--wa);color:#05210F;display:grid;place-items:center;font-weight:800}
+.dcard .row{height:12px;border-radius:6px;background:rgba(255,255,255,.07);margin-bottom:10px}
+.dcard .bub{margin-top:18px;background:#005C4B;color:#E9EDEF;border-radius:16px;border-start-end-radius:4px;padding:12px 14px;font-size:15px}
+
+/* faq */
+.faq-sec{padding:40px 0 120px}
+.faq{max-width:820px;margin:48px auto 0;display:grid;gap:10px}
+.faq-sec h2{margin:0 auto;text-align:center}
+details{border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.025);transition:background .3s}
+details[open]{background:rgba(143,162,255,.07)}
+summary{list-style:none;cursor:pointer;padding:22px 26px;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 26px/1 var(--body);color:var(--amber);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 26px 24px;color:var(--muted)}
+
+/* end: dawn */
+.end{padding:160px 0 150px;text-align:center;overflow:hidden;background:linear-gradient(180deg,var(--night) 0%,#2B2160 55%,#6B3A6E 85%,#C9675A 100%)}
+.end::after{content:"";position:absolute;left:50%;bottom:-420px;transform:translateX(-50%);width:900px;height:640px;border-radius:50%;background:radial-gradient(circle,#FFC873 0%,#FF9A5A 30%,rgba(255,154,90,0) 68%);pointer-events:none}
+.end .wrap{position:relative;z-index:1}
+.end h2{font-size:clamp(36px,6.4vw,84px);max-width:16ch;margin:0 auto}
+.end p.sub{margin:22px auto 40px;color:#E3DDF5}
+
+footer{background:var(--deep);padding:60px 0 40px;font-size:15px;color:var(--muted)}
+.fgrid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+footer h4{color:var(--ink);font-size:15px;margin-bottom:8px}
+footer .brand{color:var(--ink);margin-bottom:12px}
+.pr{padding:30px 0;max-width:80ch}
+.pr a{text-decoration:underline}
+.copy{font-size:13px}
+
+@media (max-width:960px){
+  nav.links{display:none}
+  .lang{margin-inline-start:auto}
+  .hgrid{grid-template-columns:1fr;text-align:center}
+  .hc{display:flex;flex-direction:column;align-items:center}
+  .ctas,.trust{justify-content:center}
+  .lead{margin-inline:auto}
+  .stage{margin-top:30px}
+  .chip.c1{inset-inline-start:-70px}.chip.c2{inset-inline-end:-60px}
+  .sgrid{grid-template-columns:1fr;gap:20px;justify-items:center;text-align:center}
+  .caps-col{order:2;width:100%}
+  .clock{display:none}
+  .caps{min-height:150px}
+  .cp p{margin-inline:auto;font-size:16px}
+  .cp h3{font-size:24px}
+  .prog{justify-content:center;margin-top:6px}
+  .sphone{transform:scale(.78);transform-origin:center bottom;margin-top:-40px}
+  .bento{grid-template-columns:1fr}
+  .b1,.b2,.b3,.b4,.b5,.b6{grid-column:auto}
+  .b1{grid-template-columns:1fr}
+  .dial{width:150px;height:150px}
+  .steps{grid-template-columns:1fr}
+  .steps::before{display:none}
+  .dbox{grid-template-columns:1fr;padding:36px 24px}
 }
-/* responsive */
-@media(max-width:960px){
- nav.links{display:none}.hgrid,.demo{grid-template-columns:1fr}.hero{padding:120px 0 70px}
- .steps,.feats{grid-template-columns:1fr}.langs{grid-template-columns:1fr 1fr}
- .demo{padding:40px 26px}.fgrid{grid-template-columns:1fr}.f1{inset-inline-start:-2%}.f2{inset-inline-end:-2%}
- .bar .btn.sm{display:none}.lang{margin-inline-start:auto}
+@media (max-width:520px){
+  .bar .btn.sm{display:none}
+  .phone{width:280px;height:570px}
+  .chip{display:none}
+  .chip{padding:10px 12px}
+  body{font-size:16px}
+  .lead{font-size:18px}
 }
-@media(max-width:560px){.langs{grid-template-columns:1fr}.phone{width:300px}section{padding:80px 0}.float{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
-.howvid{display:block;margin:28px auto 0;width:min(360px,88vw);aspect-ratio:9/16;border-radius:28px;background:#0B1B33;box-shadow:0 30px 70px rgba(11,27,51,.25);object-fit:cover}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
 <header id="hd"><div class="wrap bar">
-  <a href="#" class="brand"><span class="mark">R<i>.</i></span>ReplAI</a>
-  <nav class="links"><a href="#how" data-t="nav_how"></a><a href="#features" data-t="nav_feat"></a><a href="#demo" data-t="nav_demo"></a><a href="#faq" data-t="nav_faq"></a></nav>
-  <div class="lang" id="lang"><button id="langBtn" aria-haspopup="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg><span id="langCur">HE</span></button><ul id="langList"></ul></div>
-  <a class="btn w sm wa" data-t="nav_cta" target="_blank" rel="noopener"></a>
+  <a href="#" class="brand" aria-label="ReplAI"><span class="mark">R<i>.</i></span>ReplAI</a>
+  <nav class="links"><a href="#story" data-t="nav_how"></a><a href="#features" data-t="nav_feat"></a><a href="#demo" data-t="nav_demo"></a><a href="#faq" data-t="nav_faq"></a></nav>
+  <div class="lang" id="lang"><button id="langBtn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg><span id="langCur">HE</span></button><ul id="langList"></ul></div>
+  <a class="btn wa sm" target="_blank" rel="noopener" data-t="nav_cta"></a>
 </div></header>
 
-<section class="hero"><div class="wrap hgrid">
-  <div class="hc">
-    <span class="badge"><b></b><span data-t="badge"></span></span>
-    <h1><span data-t="h1a" style="background:none;color:#fff;-webkit-text-fill-color:#fff"></span><span data-t="h1b"></span></h1>
-    <p class="lead" data-t="lead"></p>
-    <div class="ctas"><a class="btn w wa" target="_blank" rel="noopener"><span data-t="cta1"></span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn g" href="#how" data-t="cta2"></a></div>
-    <div class="trust">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span data-t="t1"></span></span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg><span data-t="t2"></span></span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg><span data-t="t3"></span></span>
+<section class="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap hgrid">
+    <div class="hc">
+      <span class="badge"><b></b><span data-t="badge"></span></span>
+      <h1><span data-t="h1a"></span><span class="l2" data-t="h1b"></span></h1>
+      <p class="lead" data-t="lead"></p>
+      <div class="ctas">
+        <a class="btn wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.7 15l-1.3 5 5.1-1.3A10 10 0 1012 2zm4.4 12c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.6 6.6 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 00-.7.3 2.8 2.8 0 00-.9 2.1 4.9 4.9 0 001 2.6 11.2 11.2 0 004.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 001.7-1.2 2.1 2.1 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg><span data-t="cta1"></span></a>
+        <a class="btn ghost" href="#story" data-t="cta2"></a>
+      </div>
+      <div class="trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span data-t="t1"></span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg><span data-t="t2"></span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg><span data-t="t3"></span></span>
+      </div>
     </div>
-    <a href="#story" class="hint"><span data-t="scroll_hint"></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    <div class="stage" id="stage">
+            <div class="phone" id="hphone" aria-hidden="true"><div class="bezel"><div class="screen"><div class="island"></div><div class="sbar"><span>23:00</span><span><svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5" width="3" height="6" rx="1" fill="#fff"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#fff"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#fff"/><rect x="24" y="4" width="1.6" height="4" rx=".8" fill="#fff" fill-opacity=".5"/></svg></span></div>
+        <div class="chead"><svg class="back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg><div class="av">✂</div><div><b data-t="chat_biz"></b><small data-t="chat_on"></small></div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg></div></div>
+        <div class="msgs" id="hmsgs">
+          <div class="daypill">🌙 23:00</div>
+          <div class="m in" data-t="m1"></div>
+          <div class="typing"><span></span><span></span><span></span></div>
+          <div class="m out"><em>✦ ReplAI</em><span data-t="m2"></span><i class="ltr">23:00 ✓✓</i></div>
+          <div class="m in" data-t="m3"></div>
+          <div class="typing"><span></span><span></span><span></span></div>
+          <div class="m out"><em>✦ ReplAI</em><span data-t="m4"></span><i class="ltr">23:01 ✓✓</i></div>
+        </div>
+        <div class="inputbar"><div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 007 0M9 9.5h.01M15 9.5h.01"/></svg><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12l-8.5 8.5a5.5 5.5 0 01-7.8-7.8L13 4.5a3.7 3.7 0 015.2 5.2l-8.3 8.3a1.8 1.8 0 01-2.6-2.6L15 7.7"/></svg></div><div class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div></div><div class="home"></div>
+      </div></div>
+        <div class="chip c1" id="chip1"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b data-t="booked"></b><small class="ltr">13:30</small></div></div>
+        <div class="chip c2" id="chip2"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg></span><div><b data-t="nt"></b><small data-t="t1"></small></div></div>
+      </div>
+    </div>
   </div>
-</div></section>
-
-<section id="story" class="story"><div class="wrap center"><span class="k" data-t="story_k"></span><h2 data-t="story_t"></h2><p class="sub" data-t="story_s"></p></div>
-<div class="track" id="track"><div class="stick"><div class="wrap sgrid">
-  <div class="caps">
-    <div class="bars"><i></i><i></i><i></i><i></i></div>
-    <div class="cbox">
-      <div class="cp" data-c="0"><span class="cn">01</span><h3 data-t="c1t"></h3><p data-t="c1p"></p></div>
-      <div class="cp" data-c="1"><span class="cn">02</span><h3 data-t="c2t"></h3><p data-t="c2p"></p></div>
-      <div class="cp" data-c="2"><span class="cn">03</span><h3 data-t="c3t"></h3><p data-t="c3p"></p></div>
-      <div class="cp" data-c="3"><span class="cn">04</span><h3 data-t="c4t"></h3><p data-t="c4p"></p></div>
-    </div>
-  </div>
-  <div class="phone sp"><div class="screen"><div class="island"></div>
-    <div class="chead"><div class="av">✂</div><div><b data-t="chat_biz"></b><small id="stat" data-t="chat_on"></small></div></div>
-    <div class="msgs smx" id="smsgs">
-      <div class="m in" data-th=".04" data-t="s1"></div>
-      <div class="typing" data-a=".14" data-b=".24"><span></span><span></span><span></span></div>
-      <div class="m out" data-th=".24"><em>✦ ReplAI</em><span data-t="s2"></span><i class="ltr">23:00 ✓✓</i></div>
-      <div class="m in" data-th=".36" data-t="s3"></div>
-      <div class="typing" data-a=".44" data-b=".50"><span></span><span></span><span></span></div>
-      <div class="m out" data-th=".50"><em>✦ ReplAI</em><span data-t="s4"></span><i class="ltr">23:01 ✓✓</i></div>
-      <div class="m in" data-th=".58" data-t="s5"></div>
-      <div class="typing" data-a=".62" data-b=".68"><span></span><span></span><span></span></div>
-      <div class="m out" data-th=".68"><em>✦ ReplAI</em><span data-t="s6"></span><i class="ltr">23:01 ✓✓</i></div>
-    </div>
-    <div class="booked" id="sbooked"><b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b><span data-t="booked"></span></div>
-    <div class="notif" id="snotif"><span class="mark">R<i>.</i></span><div><small class="ltr">ReplAI · <span data-t="nt"></span></small><b data-t="nb"></b><span data-t="nc"></span></div></div>
-  </div></div>
-</div></div></div>
 </section>
 
-<div class="for"><div class="wrap"><p data-t="for_t"></p><div class="tags" id="tags"></div></div></div>
+<div class="for" aria-label=""><p data-t="for_t"></p><div class="mq" id="mq"></div></div>
 
-<section id="how"><div class="wrap center">
-  <span class="k" data-t="how_k"></span><h2 data-t="how_t"></h2><p class="sub" data-t="how_s"></p>
-  <div class="steps" style="text-align:start">
-    <div class="step rv"><div class="num">01</div><h3 data-t="s1t"></h3><p data-t="s1p"></p></div>
-    <div class="step rv"><div class="num">02</div><h3 data-t="s2t"></h3><p data-t="s2p"></p></div>
-    <div class="step rv"><div class="num">03</div><h3 data-t="s3t"></h3><p data-t="s3p"></p></div>
+<section id="story">
+  <div class="sky2" id="sky2"></div>
+  <div class="story-head wrap"><h2 data-t="story_t"></h2><p class="sub" data-t="story_s"></p></div>
+  <div class="track" id="track"><div class="stick"><div class="wrap sgrid">
+    <div class="caps-col">
+      <div class="clock" id="clock">23:00</div>
+      <div class="caps">
+        <div class="cp" data-c="0"><span class="n">1</span><h3 data-t="c1t"></h3><p data-t="c1p"></p></div>
+        <div class="cp" data-c="1"><span class="n">2</span><h3 data-t="c2t"></h3><p data-t="c2p"></p></div>
+        <div class="cp" data-c="2"><span class="n">3</span><h3 data-t="c3t"></h3><p data-t="c3p"></p></div>
+        <div class="cp" data-c="3"><span class="n">4</span><h3 data-t="c4t"></h3><p data-t="c4p"></p></div>
+      </div>
+      <div class="prog" id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </div>
+    <div class="phone sphone" aria-hidden="true"><div class="bezel"><div class="screen"><div class="island"></div><div class="sbar"><span>23:00</span><span><svg viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5" width="3" height="6" rx="1" fill="#fff"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#fff"/></svg><svg viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".5"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#fff"/><rect x="24" y="4" width="1.6" height="4" rx=".8" fill="#fff" fill-opacity=".5"/></svg></span></div>
+      <div class="chead"><svg class="back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg><div class="av">✂</div><div><b data-t="chat_biz"></b><small data-t="chat_on"></small></div><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="M16 10l6-3v10l-6-3"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg></div></div>
+      <div class="msgs" id="smsgs">
+        <div class="daypill">🌙 23:00</div>
+        <div class="m in" data-th=".06" data-t="s1"></div>
+        <div class="typing" data-a=".16" data-b=".26"><span></span><span></span><span></span></div>
+        <div class="m out" data-th=".26"><em>✦ ReplAI</em><span data-t="s2"></span><i class="ltr">23:00 ✓✓</i></div>
+        <div class="m in" data-th=".38" data-t="s3"></div>
+        <div class="typing" data-a=".44" data-b=".50"><span></span><span></span><span></span></div>
+        <div class="m out" data-th=".50"><em>✦ ReplAI</em><span data-t="s4"></span><i class="ltr">23:01 ✓✓</i></div>
+        <div class="m in" data-th=".57" data-t="s5"></div>
+        <div class="typing" data-a=".61" data-b=".67"><span></span><span></span><span></span></div>
+        <div class="m out" data-th=".67"><em>✦ ReplAI</em><span data-t="s6"></span><i class="ltr">23:01 ✓✓</i></div>
+      </div>
+      <div class="inputbar"><div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 007 0M9 9.5h.01M15 9.5h.01"/></svg><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12l-8.5 8.5a5.5 5.5 0 01-7.8-7.8L13 4.5a3.7 3.7 0 015.2 5.2l-8.3 8.3a1.8 1.8 0 01-2.6-2.6L15 7.7"/></svg></div><div class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div></div><div class="home"></div>
+      <div class="booked" id="sbooked"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="booked"></span></div>
+      <div class="notif" id="snotif"><span class="mark">R<i>.</i></span><div><small class="ltr">ReplAI · <span data-t="nt"></span></small><b data-t="nb"></b><span data-t="nc"></span></div></div>
+    </div></div></div>
+  </div></div></div>
+</section>
+
+<section id="features" class="feats-sec"><div class="wrap">
+  <h2 data-t="feat_t"></h2>
+  <div class="bento" id="bento">
+    <div class="cell b1"><div><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3 data-t="f1t"></h3><p data-t="f1p"></p></div>
+      <div class="dial" aria-hidden="true"><svg viewBox="0 0 190 190"><circle cx="95" cy="95" r="86" fill="none" stroke="rgba(238,240,250,.1)" stroke-width="2"/><g id="ticks"></g><g class="hand"><line x1="95" y1="95" x2="95" y2="22" stroke="#FFB24A" stroke-width="3" stroke-linecap="round"/><circle cx="95" cy="22" r="6" fill="#FFB24A"/></g></svg><b>24/7</b></div></div>
+    <div class="cell b2"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div><h3 data-t="f2t"></h3><p data-t="f2p"></p></div>
+    <div class="cell b3"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6a2 2 0 012 2v14a1 1 0 01-1 1H8a1 1 0 01-1-1V6a2 2 0 012-2z"/><path d="M10 9h4M10 13h4M10 17h2"/></svg></div><h3 data-t="f3t"></h3><p data-t="f3p"></p></div>
+    <div class="cell b4"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></div><h3 data-t="f4t"></h3><p data-t="f4p"></p><div class="greets" id="greets"></div></div>
+    <div class="cell b5"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3 data-t="f5t"></h3><p data-t="f5p"></p></div>
+    <div class="cell b6"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3 data-t="f6t"></h3><p data-t="f6p"></p></div>
   </div>
 </div></section>
 
-<section id="video"><div class="wrap center">
-  <span class="k" data-t="vid_k"></span><h2 data-t="vid_t"></h2>
-  <video class="howvid rv" id="howvid" src="how-it-works-he.mp4" poster="how-it-works-he.jpg" controls playsinline preload="none"></video>
-</div></section>
-
-<section id="features" class="bg-soft"><div class="wrap center">
-  <span class="k" data-t="feat_k"></span><h2 data-t="feat_t"></h2>
-  <div class="feats" style="text-align:start">
-    <div class="feat rv"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3 data-t="f1t"></h3><p data-t="f1p"></p></div>
-    <div class="feat rv"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div><h3 data-t="f2t"></h3><p data-t="f2p"></p></div>
-    <div class="feat rv"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4h6a2 2 0 012 2v14a1 1 0 01-1 1H8a1 1 0 01-1-1V6a2 2 0 012-2z"/><path d="M10 9h4M10 13h4M10 17h2"/></svg></div><h3 data-t="f3t"></h3><p data-t="f3p"></p></div>
-    <div class="feat rv"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></div><h3 data-t="f4t"></h3><p data-t="f4p"></p></div>
-    <div class="feat rv"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3 data-t="f5t"></h3><p data-t="f5p"></p></div>
-    <div class="feat rv"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3 data-t="f6t"></h3><p data-t="f6p"></p></div>
+<section id="how" class="how"><div class="wrap">
+  <h2 data-t="how_t"></h2><p class="sub" data-t="how_s"></p>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3 data-t="s1t"></h3><p data-t="s1p"></p></div>
+    <div class="step"><div class="num">2</div><h3 data-t="s2t"></h3><p data-t="s2p"></p></div>
+    <div class="step"><div class="num">3</div><h3 data-t="s3t"></h3><p data-t="s3p"></p></div>
   </div>
 </div></section>
 
-<section id="demo"><div class="wrap">
-  <div class="demo rv">
-    <div><span class="k" data-t="demo_k"></span><h2 data-t="demo_t"></h2><p class="sub" data-t="demo_p"></p>
-      <ul class="checks"><li><b>✓</b><span data-t="d1"></span></li><li><b>✓</b><span data-t="d2"></span></li><li><b>✓</b><span data-t="d3"></span></li></ul>
-      <a class="btn w wa" target="_blank" rel="noopener"><span data-t="demo_b"></span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-    <div class="dcard"><div class="top"><span class="mark">R<i>.</i></span><div><b data-t="demo_card_t"></b><div style="font-size:13px;color:#C9D3E3" data-t="demo_card_p"></div></div><span class="ok">✓</span></div>
-      <div class="row m2"></div><div class="row s"></div><div class="bub" data-t="m2"></div></div>
-  </div>
+<section id="video" class="vid"><div class="wrap">
+  <h2 data-t="vid_t"></h2>
+  <div class="vframe"><video id="howvid" src="how-it-works-he.mp4" poster="how-it-works-he.jpg" controls playsinline preload="none"></video></div>
 </div></section>
 
-<section class="bg-soft"><div class="wrap center">
-  <span class="k" data-t="lang_k"></span><h2 data-t="lang_t"></h2><p class="sub" data-t="lang_p"></p>
-  <div class="langs" id="langs" style="text-align:start"></div>
-</div></section>
+<section id="demo" class="demo"><div class="wrap"><div class="dbox">
+  <div style="position:relative;z-index:1"><h2 data-t="demo_t"></h2><p class="sub" data-t="demo_p"></p>
+    <ul class="checks"><li><b>✓</b><span data-t="d1"></span></li><li><b>✓</b><span data-t="d2"></span></li><li><b>✓</b><span data-t="d3"></span></li></ul>
+    <a class="btn wa" target="_blank" rel="noopener"><span data-t="demo_b"></span></a></div>
+  <div class="dcard"><div class="top"><span class="mark">R<i>.</i></span><div><b data-t="demo_card_t"></b><div style="font-size:13px;color:var(--muted)" data-t="demo_card_p"></div></div><span class="ok">✓</span></div>
+    <div class="row" style="width:80%"></div><div class="row" style="width:55%"></div><div class="bub" data-t="m2"></div></div>
+</div></div></section>
 
-<section id="faq"><div class="wrap center">
+<section id="faq" class="faq-sec"><div class="wrap">
   <h2 data-t="faq_t"></h2>
-  <div class="faq" style="text-align:start">
+  <div class="faq">
     <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
     <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
     <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
@@ -332,21 +424,18 @@ html[lang=he] .cp h3,html[lang=ar] .cp h3{letter-spacing:-.2px}
 
 <section class="end"><div class="wrap">
   <h2 data-t="end_t"></h2><p class="sub" data-t="end_p"></p>
-  <a class="btn w wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.7 15l-1.3 5 5.1-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.6 6.6 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 00-.7.3 2.8 2.8 0 00-.9 2.1 4.9 4.9 0 001 2.6 11.2 11.2 0 004.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 001.7-1.2 2.1 2.1 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg><span data-t="end_b"></span></a>
+  <a class="btn wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.7 15l-1.3 5 5.1-1.3A10 10 0 1012 2zm4.4 12c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1-.6.8-.8 1-.3.2-.5.1a6.6 6.6 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 00-.7.3 2.8 2.8 0 00-.9 2.1 4.9 4.9 0 001 2.6 11.2 11.2 0 004.3 3.8c1.6.7 2.2.7 3 .6a2.6 2.6 0 001.7-1.2 2.1 2.1 0 00.1-1.2c0-.1-.2-.2-.4-.3z"/></svg><span data-t="end_b"></span></a>
 </div></section>
 
 <footer><div class="wrap">
   <div class="fgrid">
     <div><a class="brand"><span class="mark">R<i>.</i></span>ReplAI</a><p data-t="ft_tag"></p></div>
-    <div><h4 data-t="ft_contact"></h4><p class="ltr" style="text-align:start"><a class="wa" target="_blank" rel="noopener">+972 54-402-7682</a></p></div>
+    <div><h4 data-t="ft_contact"></h4><p class="ltr"><a class="wa" target="_blank" rel="noopener">+972 54-402-7682</a></p></div>
   </div>
-  <div class="pr" id="privacy"><h4 data-t="pr_t"></h4><p data-t="pr_p"></p></div>
+  <div class="pr" id="privacy"><h4 data-t="pr_t"></h4><p data-t="pr_p"></p><p style="margin-top:8px"><a href="privacy.html">privacy.html</a></p></div>
   <p class="copy">© <span id="yr"></span> ReplAI · <span data-t="rights"></span></p>
 </div></footer>
-
 <script>
-const LANGS=[['he','עברית','rtl'],['en','English','ltr'],['ru','Русский','ltr'],['ar','العربية','rtl'],['es','Español','ltr'],['fr','Français','ltr']];
-const GREET={he:'שלום! איך אפשר לעזור?',en:'Hi! How can I help?',ru:'Здравствуйте! Чем могу помочь?',ar:'مرحبًا! كيف يمكنني المساعدة؟',es:'¡Hola! ¿En qué te puedo ayudar?',fr:'Bonjour ! Comment puis-je vous aider ?'};
 const T={
 he:{scroll_hint:"גללו",story_k:"ככה זה נראה",story_t:"זו החוויה שהלקוחות שלכם מקבלים",story_s:"גללו למטה וראו שיחה אמיתית מתפתחת.",c1t:"לקוחה כותבת ב־23:00",c1p:"אתם סגורים, עסוקים או ישנים. זה לא משנה.",c2t:"ReplAI עונה תוך שניות",c2p:"היא בודקת את שעות הפעילות ומציעה שעות פנויות, בשפה של הלקוח.",c3t:"התור נקבע",c3p:"היא מבקשת שם ומאשרת. בלי הלוך ושוב מצדכם.",c4t:"אתם מקבלים סיכום",c4p:"שם, שירות ושעה, ישר לטלפון שלכם.",s1:"היי! אפשר לקבוע תספורת מחר ב־17:00?",s2:"היי! 17:00 כבר תפוס, אבל יש 16:30 או 18:00. מה מתאים לך?",s3:"18:00 בבקשה",s4:"מעולה! על איזה שם לרשום?",s5:"דנה",s6:"סגור, דנה! נקבע לך תור מחר ב־18:00 ✓ נתראה!",nt:"תור חדש",nb:"דנה · תספורת",nc:"מחר · 18:00",nav_how:"איך זה עובד",nav_feat:"מה היא עושה",nav_demo:"דמו חינם",nav_faq:"שאלות",nav_cta:"לדמו חינם",badge:"מזכירה עם AI לוואטסאפ",h1a:"כל הודעה נענית.",h1b:"כל תור נקבע.",lead:"ReplAI עונה ללקוחות שלכם בוואטסאפ תוך שניות, ביום ובלילה. היא מציעה שעות פנויות, קובעת את התור ושולחת לכם סיכום.",cta1:"קבלו דמו חינם",cta2:"איך זה עובד",t1:"עונה תוך שניות",t2:"6 שפות",t3:"נשארים עם המספר שלכם",chat_biz:"המספרה שלכם",chat_on:"מחובר/ת",m1:"היי, יש תור לתספורת מחר?",m2:"היי! מחר יש 10:00 או 13:30. מה מתאים לך?",m3:"13:30 בבקשה",m4:"מעולה! קבעתי לך מחר ב־13:30 ✓",booked:"התור נקבע",for_t:"מתאים לעסקים שעובדים עם תורים",tags:["מספרות","סלוני יופי","קליניקות","קוסמטיקה","פיזיותרפיה","סטודיו"],vid_k:"וידאו",vid_t:"ככה זה עובד, ב־50 שניות",vid_s:"",how_k:"איך זה עובד",how_t:"מוכנה לעבודה תוך יום",how_s:"אין אפליקציה חדשה ללמוד ואין צורך להחליף מספר. ReplAI מתחברת לוואטסאפ ביזנס שכבר יש לכם.",s1t:"מספרים לנו על העסק",s1p:"שעות פעילות, שירותים ומשך כל טיפול. 10 דקות בשיחה.",s2t:"מחברים את הוואטסאפ",s2p:"לחיצה על קישור, כניסה עם פייסבוק וסריקת קוד QR מאפליקציית וואטסאפ ביזנס.",s3t:"היא מתחילה לענות",s3p:"כל הודעה מקבלת תשובה מיד. אתם רואים הכול ויכולים לענות בעצמכם מתי שרוצים.",feat_k:"יכולות",feat_t:"מה המזכירה עושה בשבילכם",f1t:"עונה בכל שעה",f1p:"בלילה, בשבת ובאמצע תספורת. לקוח שכותב מקבל תשובה תוך שניות ולא הולך למתחרה.",f2t:"קובעת תורים",f2p:"מציעה שעות פנויות לפי שעות הפעילות שלכם, מבקשת שם וסוגרת את התור.",f3t:"שולחת לכם סיכום",f3p:"על כל תור חדש: שם, סוג השירות, השעה ואם זה דחוף.",f4t:"מדברת 6 שפות",f4p:"עברית, אנגלית, רוסית, ערבית, ספרדית וצרפתית. עונה בשפה שהלקוח כותב בה.",f5t:"לא ממציאה",f5p:"שירותים ומחירים רק לפי מה שהגדרתם. מה שהיא לא יודעת, היא מעבירה אליכם.",f6t:"אותו מספר, אותה אפליקציה",f6p:"ממשיכים להשתמש בוואטסאפ ביזנס כרגיל ורואים כל שיחה.",demo_k:"קודם דמו",demo_t:"תראו אותה עובדת לפני שמחליטים",demo_p:"שלחו לנו הודעה ונבנה לכם דמו חינם עם השם, השירותים והשעות של העסק שלכם. דברו איתה כמו לקוח. אהבתם? מתקינים.",d1:"חינם וללא התחייבות",d2:"בנוי עם הפרטים של העסק שלכם",d3:"מנסים ישר מהטלפון",demo_b:"בקשו דמו",demo_card_t:"הדמו מוכן",demo_card_p:"נבנה בשביל העסק שלכם",lang_k:"שפות",lang_t:"מדברת בשפה של הלקוחות שלכם",lang_p:"ReplAI עונה בשפה שבה הלקוח כותב.",faq_t:"שאלות נפוצות",q1:"צריך להחליף מספר או אפליקציה?",a1:"לא. ReplAI מתחברת למספר הוואטסאפ ביזנס הקיים שלכם, ואתם ממשיכים להשתמש באפליקציה כרגיל.",q2:"מה אם הלקוח רוצה לדבר עם אדם?",a2:"אתם רואים כל שיחה ויכולים להיכנס ולענות בכל רגע. מה שהמזכירה לא יודעת, היא מעבירה אליכם.",q3:"מה צריך כדי להתחיל?",a3:"וואטסאפ ביזנס פעיל, חשבון פייסבוק לחיבור, ורשימה של השירותים ושעות הפעילות.",q4:"אפשר לנסות קודם?",a4:"כן. שלחו לנו הודעה ונכין דמו חינם עם השם והשעות של העסק שלכם.",end_t:"מפסיקים לפספס לקוחות בוואטסאפ",end_p:"קבלו דמו חינם שנבנה בשביל העסק שלכם.",end_b:"דברו איתנו בוואטסאפ",ft_tag:"מזכירה חכמה עם AI לעסקים שעובדים עם תורים.",ft_contact:"יצירת קשר",pr_t:"מדיניות פרטיות",pr_p:"ReplAI מעבדת את ההודעות שלקוחות שולחים לעסק בוואטסאפ רק כדי לענות להם ולקבוע תורים בשם העסק. איננו מוכרים מידע ואיננו משתמשים בו לפרסום. השיחות נשמרות רק כל עוד הן נחוצות למתן השירות, ובעל העסק יכול לבקש למחוק אותן בכל עת בפנייה אלינו בוואטסאפ.",rights:"כל הזכויות שמורות.",wa:"שלום, הגעתי מהאתר של ReplAI ואשמח לדמו חינם לעסק שלי"},
 en:{scroll_hint:"Scroll",story_k:"See it in action",story_t:"This is what your customers experience",story_s:"Scroll down and watch a real conversation unfold.",c1t:"A customer writes at 11 PM",c1p:"You're closed, busy or asleep. It doesn't matter.",c2t:"ReplAI replies in seconds",c2p:"It checks your hours and offers the open slots, in the customer's language.",c3t:"The appointment is booked",c3p:"It asks for the name and confirms. No back-and-forth for you.",c4t:"You get a summary",c4p:"Name, service and time, straight to your phone.",s1:"Hi! Can I book a haircut tomorrow at 17:00?",s2:"Hi! 17:00 is already taken, but I have 16:30 or 18:00. Which works for you?",s3:"18:00 please",s4:"Perfect! What name should I book it under?",s5:"Dana",s6:"Done, Dana! You're booked for tomorrow at 18:00 ✓ See you then!",nt:"New booking",nb:"Dana · Haircut",nc:"Tomorrow · 18:00",nav_how:"How it works",nav_feat:"Features",nav_demo:"Free demo",nav_faq:"FAQ",nav_cta:"Get a demo",badge:"AI receptionist for WhatsApp",h1a:"Every message answered.",h1b:"Every slot booked.",lead:"ReplAI replies to your customers on WhatsApp within seconds, day and night. It offers open slots, books the appointment and sends you a summary.",cta1:"Get a free demo",cta2:"See how it works",t1:"Replies in seconds",t2:"6 languages",t3:"Keeps your number",chat_biz:"Your salon",chat_on:"online",m1:"Hi! Any slots for a haircut tomorrow?",m2:"Hi! Tomorrow I have 10:00 or 13:30. Which works for you?",m3:"13:30 please",m4:"Done! You're booked for tomorrow at 13:30 ✓",booked:"Appointment booked",for_t:"Built for appointment-based businesses",tags:["Barbershops","Beauty salons","Clinics","Cosmetics","Physiotherapy","Studios"],vid_k:"Video",vid_t:"How it works, in 50 seconds",vid_s:"",how_k:"How it works",how_t:"Up and running within a day",how_s:"No new app to learn and no new number. ReplAI connects to the WhatsApp Business you already use.",s1t:"Tell us about your business",s1p:"Hours, services and how long each one takes. A 10-minute call.",s2t:"Connect your WhatsApp",s2p:"Open a link, log in with Facebook and scan a QR code from the WhatsApp Business app.",s3t:"It starts answering",s3p:"Every message gets an instant reply. You see everything and can step in any time.",feat_k:"Features",feat_t:"What your receptionist does",f1t:"Answers at any hour",f1p:"At night, on weekends, mid-haircut. Customers get a reply in seconds instead of going elsewhere.",f2t:"Books appointments",f2p:"Offers free slots within your hours, asks for a name and confirms the booking.",f3t:"Sends you a summary",f3p:"For every new booking: name, service, time and whether it is urgent.",f4t:"Speaks 6 languages",f4p:"Hebrew, English, Russian, Arabic, Spanish and French. Replies in the customer's language.",f5t:"Never makes things up",f5p:"Services and prices only as you set them. Anything it doesn't know goes to you.",f6t:"Same number, same app",f6p:"Keep using WhatsApp Business as usual and see every conversation.",demo_k:"Demo first",demo_t:"See it working before you decide",demo_p:"Message us and we'll build a free demo with your business name, services and hours. Chat with it like a customer would. Like it? We set it up.",d1:"Free, no commitment",d2:"Built with your own business details",d3:"Try it right from your phone",demo_b:"Ask for your demo",demo_card_t:"Demo ready",demo_card_p:"Built for your business",lang_k:"Languages",lang_t:"Speaks your customers' language",lang_p:"ReplAI replies in the language the customer writes in.",faq_t:"Frequently asked questions",q1:"Do I need a new number or app?",a1:"No. ReplAI connects to your existing WhatsApp Business number and you keep using the app as usual.",q2:"What if a customer wants a person?",a2:"You see every conversation and can jump in at any moment. Whatever it doesn't know, it passes to you.",q3:"What do I need to start?",a3:"An active WhatsApp Business account, a Facebook account to connect, and your services and hours.",q4:"Can I try it first?",a4:"Yes. Message us and we'll prepare a free demo with your business name and hours.",end_t:"Stop missing customers on WhatsApp",end_p:"Get a free demo built for your business.",end_b:"Chat with us on WhatsApp",ft_tag:"AI receptionist for appointment-based businesses.",ft_contact:"Contact",pr_t:"Privacy policy",pr_p:"ReplAI processes the WhatsApp messages customers send to a business only to reply to them and book appointments on the business's behalf. We do not sell data or use it for advertising. Conversations are kept only as long as needed to provide the service, and the business owner can ask to delete them at any time by messaging us on WhatsApp.",rights:"All rights reserved.",wa:"Hi, I found ReplAI's website and would like a free demo for my business"},
@@ -355,47 +444,111 @@ ar:{scroll_hint:"مرّر",story_k:"شاهده أثناء العمل",story_t:"�
 es:{scroll_hint:"Baja",story_k:"Mírala en acción",story_t:"Esto es lo que vive tu cliente",story_s:"Baja y mira cómo se arma una conversación real.",c1t:"Una clienta escribe a las 23:00",c1p:"Estás cerrado, ocupado o durmiendo. No importa.",c2t:"ReplAI responde en segundos",c2p:"Revisa tu horario y ofrece los turnos libres, en el idioma del cliente.",c3t:"El turno queda agendado",c3p:"Pide el nombre y confirma. Sin idas y vueltas para ti.",c4t:"Te llega un resumen",c4p:"Nombre, servicio y hora, directo a tu celular.",s1:"¡Hola! ¿Puedo reservar un corte mañana a las 17:00?",s2:"¡Hola! Las 17:00 ya están ocupadas, pero tengo 16:30 o 18:00. ¿Cuál te queda mejor?",s3:"18:00, por favor",s4:"¡Perfecto! ¿A nombre de quién lo agendo?",s5:"Dana",s6:"¡Listo, Dana! Quedaste agendada mañana a las 18:00 ✓ ¡Te esperamos!",nt:"Turno nuevo",nb:"Dana · Corte",nc:"Mañana · 18:00",nav_how:"Cómo funciona",nav_feat:"Funciones",nav_demo:"Demo gratis",nav_faq:"Preguntas",nav_cta:"Pedir demo",badge:"Recepcionista con IA para WhatsApp",h1a:"Cada mensaje, respondido.",h1b:"Cada turno, agendado.",lead:"ReplAI responde a tus clientes por WhatsApp en segundos, de día y de noche. Ofrece los horarios libres, agenda el turno y te envía un resumen.",cta1:"Pedir demo gratis",cta2:"Ver cómo funciona",t1:"Responde en segundos",t2:"6 idiomas",t3:"Mantienes tu número",chat_biz:"Tu peluquería",chat_on:"en línea",m1:"¡Hola! ¿Hay turno para un corte mañana?",m2:"¡Hola! Mañana tengo 10:00 o 13:30. ¿Cuál te queda mejor?",m3:"13:30, por favor",m4:"¡Listo! Te agendé mañana a las 13:30 ✓",booked:"Turno agendado",for_t:"Para negocios que trabajan con turnos",tags:["Peluquerías","Salones de belleza","Clínicas","Cosmética","Fisioterapia","Estudios"],vid_k:"Video",vid_t:"Cómo funciona, en 50 segundos",vid_s:"",how_k:"Cómo funciona",how_t:"Funcionando en un día",how_s:"Sin apps nuevas ni números nuevos. ReplAI se conecta al WhatsApp Business que ya usas.",s1t:"Cuéntanos sobre tu negocio",s1p:"Horarios, servicios y cuánto dura cada uno. Una llamada de 10 minutos.",s2t:"Conecta tu WhatsApp",s2p:"Abres un link, entras con Facebook y escaneas un código QR desde la app WhatsApp Business.",s3t:"Empieza a responder",s3p:"Cada mensaje recibe respuesta al instante. Tú ves todo y puedes intervenir cuando quieras.",feat_k:"Funciones",feat_t:"Lo que hace tu recepcionista",f1t:"Responde a cualquier hora",f1p:"De noche, el fin de semana o en medio de un corte. El cliente recibe respuesta en segundos y no se va a la competencia.",f2t:"Agenda turnos",f2p:"Ofrece horarios libres según tu horario de atención, pide el nombre y confirma el turno.",f3t:"Te envía un resumen",f3p:"Por cada turno nuevo: nombre, servicio, hora y si es urgente.",f4t:"Habla 6 idiomas",f4p:"Hebreo, inglés, ruso, árabe, español y francés. Responde en el idioma del cliente.",f5t:"No inventa",f5p:"Servicios y precios solo como tú los definiste. Lo que no sabe, te lo pasa a ti.",f6t:"Mismo número, misma app",f6p:"Sigues usando WhatsApp Business como siempre y ves cada conversación.",demo_k:"Primero la demo",demo_t:"Mírala funcionar antes de decidir",demo_p:"Escríbenos y armamos una demo gratis con el nombre, los servicios y el horario de tu negocio. Háblale como lo haría un cliente. ¿Te gusta? La instalamos.",d1:"Gratis y sin compromiso",d2:"Armada con los datos de tu negocio",d3:"La pruebas desde tu celular",demo_b:"Pedir mi demo",demo_card_t:"Demo lista",demo_card_p:"Hecha para tu negocio",lang_k:"Idiomas",lang_t:"Habla el idioma de tus clientes",lang_p:"ReplAI responde en el idioma en que escribe el cliente.",faq_t:"Preguntas frecuentes",q1:"¿Tengo que cambiar de número o de app?",a1:"No. ReplAI se conecta a tu número actual de WhatsApp Business y sigues usando la app como siempre.",q2:"¿Y si el cliente quiere hablar con una persona?",a2:"Ves cada conversación y puedes entrar a responder en cualquier momento. Lo que ReplAI no sabe, te lo pasa.",q3:"¿Qué necesito para empezar?",a3:"Una cuenta activa de WhatsApp Business, una cuenta de Facebook para conectarla y la lista de tus servicios y horarios.",q4:"¿Puedo probarla primero?",a4:"Sí. Escríbenos y preparamos una demo gratis con el nombre y el horario de tu negocio.",end_t:"Deja de perder clientes en WhatsApp",end_p:"Pide una demo gratis hecha para tu negocio.",end_b:"Escríbenos por WhatsApp",ft_tag:"Recepcionista con IA para negocios que trabajan con turnos.",ft_contact:"Contacto",pr_t:"Política de privacidad",pr_p:"ReplAI procesa los mensajes de WhatsApp que los clientes envían a un negocio solo para responderles y agendar turnos en nombre del negocio. No vendemos datos ni los usamos para publicidad. Las conversaciones se guardan solo mientras sean necesarias para prestar el servicio, y el dueño del negocio puede pedir que se borren en cualquier momento escribiéndonos por WhatsApp.",rights:"Todos los derechos reservados.",wa:"Hola, vi la web de ReplAI y quiero una demo gratis para mi negocio"},
 fr:{scroll_hint:"Défiler",story_k:"En action",story_t:"Voici ce que vivent vos clients",story_s:"Faites défiler pour voir une vraie conversation se dérouler.",c1t:"Une cliente écrit à 23h",c1p:"Vous êtes fermé, occupé ou endormi. Peu importe.",c2t:"ReplAI répond en quelques secondes",c2p:"Il vérifie vos horaires et propose les créneaux libres, dans la langue du client.",c3t:"Le rendez-vous est réservé",c3p:"Il demande le nom et confirme. Aucun aller-retour pour vous.",c4t:"Vous recevez un résumé",c4p:"Nom, prestation et heure, directement sur votre téléphone.",s1:"Bonjour ! Je peux réserver une coupe demain à 17h ?",s2:"Bonjour ! 17h est déjà pris, mais j'ai 16h30 ou 18h. Qu'est-ce qui vous convient ?",s3:"18h, s'il vous plaît",s4:"Parfait ! À quel nom dois-je réserver ?",s5:"Dana",s6:"C'est fait, Dana ! Rendez-vous demain à 18h ✓ À demain !",nt:"Nouveau rendez-vous",nb:"Dana · Coupe",nc:"Demain · 18h",nav_how:"Comment ça marche",nav_feat:"Fonctionnalités",nav_demo:"Démo gratuite",nav_faq:"FAQ",nav_cta:"Demander une démo",badge:"Réceptionniste IA pour WhatsApp",h1a:"Chaque message a sa réponse.",h1b:"Chaque créneau est réservé.",lead:"ReplAI répond à vos clients sur WhatsApp en quelques secondes, jour et nuit. Il propose les créneaux libres, réserve le rendez-vous et vous envoie un résumé.",cta1:"Demander une démo gratuite",cta2:"Voir comment ça marche",t1:"Répond en quelques secondes",t2:"6 langues",t3:"Vous gardez votre numéro",chat_biz:"Votre salon",chat_on:"en ligne",m1:"Bonjour ! Vous avez un créneau pour une coupe demain ?",m2:"Bonjour ! Demain, j'ai 10h00 ou 13h30. Qu'est-ce qui vous convient ?",m3:"13h30, s'il vous plaît",m4:"C'est noté ! Rendez-vous demain à 13h30 ✓",booked:"Rendez-vous réservé",for_t:"Pensé pour les métiers sur rendez-vous",tags:["Barbiers","Salons de beauté","Cliniques","Esthétique","Kinésithérapie","Studios"],vid_k:"Vidéo",vid_t:"Comment ça marche, en 50 secondes",vid_s:"",how_k:"Comment ça marche",how_t:"Opérationnel en une journée",how_s:"Pas de nouvelle application ni de nouveau numéro. ReplAI se connecte au WhatsApp Business que vous utilisez déjà.",s1t:"Parlez-nous de votre activité",s1p:"Horaires, prestations et durée de chacune. Un appel de 10 minutes.",s2t:"Connectez votre WhatsApp",s2p:"Ouvrez un lien, connectez-vous avec Facebook et scannez un QR code depuis l'application WhatsApp Business.",s3t:"Il commence à répondre",s3p:"Chaque message reçoit une réponse immédiate. Vous voyez tout et pouvez intervenir à tout moment.",feat_k:"Fonctionnalités",feat_t:"Ce que fait votre réceptionniste",f1t:"Répond à toute heure",f1p:"La nuit, le week-end ou en pleine coupe. Le client reçoit une réponse en quelques secondes et ne part pas chez un concurrent.",f2t:"Prend les rendez-vous",f2p:"Propose les créneaux libres selon vos horaires, demande le nom et confirme le rendez-vous.",f3t:"Vous envoie un résumé",f3p:"Pour chaque nouveau rendez-vous : nom, prestation, heure et urgence éventuelle.",f4t:"Parle 6 langues",f4p:"Hébreu, anglais, russe, arabe, espagnol et français. Répond dans la langue du client.",f5t:"N'invente rien",f5p:"Prestations et tarifs uniquement tels que vous les avez définis. Ce qu'il ne sait pas, il vous le transmet.",f6t:"Même numéro, même application",f6p:"Vous continuez à utiliser WhatsApp Business normalement et voyez chaque conversation.",demo_k:"D'abord la démo",demo_t:"Voyez-le fonctionner avant de décider",demo_p:"Écrivez-nous et nous créons une démo gratuite avec le nom, les prestations et les horaires de votre activité. Parlez-lui comme un client. Ça vous plaît ? On l'installe.",d1:"Gratuit et sans engagement",d2:"Créée avec les infos de votre activité",d3:"À tester directement sur votre téléphone",demo_b:"Demander ma démo",demo_card_t:"Démo prête",demo_card_p:"Créée pour votre activité",lang_k:"Langues",lang_t:"Parle la langue de vos clients",lang_p:"ReplAI répond dans la langue dans laquelle le client écrit.",faq_t:"Questions fréquentes",q1:"Faut-il changer de numéro ou d'application ?",a1:"Non. ReplAI se connecte à votre numéro WhatsApp Business actuel et vous continuez à utiliser l'application normalement.",q2:"Et si le client veut parler à une personne ?",a2:"Vous voyez chaque conversation et pouvez répondre vous-même à tout moment. Ce que ReplAI ne sait pas, il vous le transmet.",q3:"De quoi ai-je besoin pour commencer ?",a3:"Un compte WhatsApp Business actif, un compte Facebook pour la connexion et la liste de vos prestations et horaires.",q4:"Puis-je l'essayer d'abord ?",a4:"Oui. Écrivez-nous et nous préparons une démo gratuite avec le nom et les horaires de votre activité.",end_t:"Ne perdez plus de clients sur WhatsApp",end_p:"Demandez une démo gratuite créée pour votre activité.",end_b:"Écrivez-nous sur WhatsApp",ft_tag:"Réceptionniste IA pour les métiers sur rendez-vous.",ft_contact:"Contact",pr_t:"Politique de confidentialité",pr_p:"ReplAI traite les messages WhatsApp que les clients envoient à une entreprise uniquement pour leur répondre et prendre des rendez-vous au nom de l'entreprise. Nous ne vendons pas les données et ne les utilisons pas à des fins publicitaires. Les conversations ne sont conservées que le temps nécessaire au service, et le propriétaire peut demander leur suppression à tout moment en nous écrivant sur WhatsApp.",rights:"Tous droits réservés.",wa:"Bonjour, j'ai vu le site de ReplAI et je voudrais une démo gratuite pour mon activité"}
 };
+const LANGS=[['he','עברית','rtl'],['en','English','ltr'],['ru','Русский','ltr'],['ar','العربية','rtl'],['es','Español','ltr'],['fr','Français','ltr']];
+const GREET={he:'שלום! איך אפשר לעזור?',en:'Hi! How can I help?',ru:'Здравствуйте! Чем могу помочь?',ar:'مرحبًا! كيف يمكنني المساعدة؟',es:'¡Hola! ¿En qué te puedo ayudar?',fr:'Bonjour ! Comment puis-je vous aider ?'};
 const PHONE='972544027682';
-let cur='he', timers=[];
-function store(k,v){try{v===undefined?0:localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}}
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+function store(k,v){try{if(v!==undefined)localStorage.setItem(k,v);return localStorage.getItem(k)}catch(e){return null}}
+let cur='he';
+
 function setLang(l){
-  if(!T[l]) l='he'; cur=l; const L=T[l], meta=LANGS.find(x=>x[0]===l);
+  if(!T[l])l='he'; cur=l; const L=T[l], meta=LANGS.find(x=>x[0]===l);
   document.documentElement.lang=l; document.documentElement.dir=meta[2];
-  document.querySelectorAll('[data-t]').forEach(el=>{const v=L[el.dataset.t]; if(typeof v==='string') el.textContent=v;});
-  document.getElementById('tags').innerHTML=L.tags.map(x=>`<span>${x}</span>`).join('');
-  document.getElementById('langCur').textContent=l.toUpperCase();
-  document.querySelectorAll('.wa').forEach(a=>a.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(L.wa)}`);
-  document.getElementById('langList').innerHTML=LANGS.map(([c,n])=>`<li><button data-l="${c}" aria-current="${c===l}">${n}<small>${c.toUpperCase()}</small></button></li>`).join('');
-  document.getElementById('langs').innerHTML=LANGS.map(([c,n,d])=>`<div class="lc rv in"><div class="nm"><span>${n}</span><small>${c.toUpperCase()}</small></div><div class="say" dir="${d}" lang="${c}">${GREET[c]}</div></div>`).join('');
-  {const v=document.getElementById('howvid');if(v&&!v.src.endsWith(`how-it-works-${l}.mp4`)){v.pause();v.poster=`how-it-works-${l}.jpg`;v.src=`how-it-works-${l}.mp4`}}
-  store('replai-lang',l); try{history.replaceState(null,'',`?lang=${l}${location.hash}`)}catch(e){} story();
+  $$('[data-t]').forEach(e=>{const v=L[e.dataset.t]; if(typeof v==='string')e.textContent=v});
+  $('#langCur').textContent=l.toUpperCase();
+  $('#langList').innerHTML=LANGS.map(([c,n])=>`<li><button data-l="${c}" aria-current="${c===l}"><span>${n}</span><small>${c.toUpperCase()}</small></button></li>`).join('');
+  $$('a.wa').forEach(a=>a.href=`https://wa.me/${PHONE}?text=${encodeURIComponent(L.wa)}`);
+  const tags=L.tags.map(t=>`<span>${t}</span>`).join(''); $('#mq').innerHTML=tags+tags+tags+tags;
+  $('#greets').innerHTML=LANGS.map(([c,,d])=>`<span lang="${c}" dir="${d}">${GREET[c]}</span>`).join('');
+  const v=$('#howvid'); v.src=`how-it-works-${l}.mp4`; v.poster=`how-it-works-${l}.jpg`;
+  store('replai-lang',l); try{history.replaceState(null,'',`?lang=${l}${location.hash}`)}catch(e){}
+  story(); heroRestart();
 }
+
+/* language menu */
+const lb=$('#lang');
+$('#langBtn').onclick=e=>{e.stopPropagation();const o=lb.classList.toggle('open');$('#langBtn').setAttribute('aria-expanded',o)};
+$('#langList').onclick=e=>{const b=e.target.closest('button');if(b){setLang(b.dataset.l);lb.classList.remove('open')}};
+document.addEventListener('click',()=>lb.classList.remove('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+
+/* header */
+const hd=$('#hd'); const sc=()=>hd.classList.toggle('solid',scrollY>30); addEventListener('scroll',sc,{passive:true}); sc();
+
+/* hero chat loop */
+let hT=[];
+function heroRestart(){
+  hT.forEach(clearTimeout); hT=[];
+  const items=$$('#hmsgs > .m, #hmsgs > .typing'), c1=$('#chip1'), c2=$('#chip2');
+  items.forEach(i=>i.classList.remove('on')); c1.classList.remove('on'); c2.classList.remove('on');
+  if(RM){items.filter(i=>i.classList.contains('m')).forEach(i=>i.classList.add('on'));c1.classList.add('on');c2.classList.add('on');return}
+  const seq=[[0,600],[1,1500],[-1,2900],[2,2900],[3,4600],[4,5600],[-4,6800],[5,6800]];
+  seq.forEach(([i,t])=>hT.push(setTimeout(()=>{ if(i<0)items[-i].classList.remove('on'); else items[i].classList.add('on') },t)));
+  hT.push(setTimeout(()=>c1.classList.add('on'),7400));
+  hT.push(setTimeout(()=>c2.classList.add('on'),8100));
+  hT.push(setTimeout(heroRestart,13500));
+}
+
+/* phone tilt follows pointer */
+const hp=$('#hphone'), stage=$('#stage');
+if(!RM && matchMedia('(pointer:fine)').matches){
+  $('.hero').addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;hp.style.transform=`rotateY(${x*10}deg) rotateX(${-y*7}deg)`});
+  $('.hero').addEventListener('pointerleave',()=>hp.style.transform='rotateY(-6deg) rotateX(3deg)');
+  hp.style.transform='rotateY(-6deg) rotateX(3deg)';
+}
+
+/* night sky */
+(function(){
+  const c=$('#sky'), x=c.getContext('2d'); let W,H,st=[],shoot=null,vis=true,dpr=Math.min(devicePixelRatio||1,2);
+  function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+    st=Array.from({length:Math.round(W*H/5200)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.3+.2,p:Math.random()*6.28,s:.4+Math.random()*1.4}))}
+  function draw(t){
+    x.clearRect(0,0,W,H);
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#070C24');g.addColorStop(1,'#0A1233');x.fillStyle=g;x.fillRect(0,0,W,H);
+    for(const s of st){const a=RM?.6:.35+.65*Math.abs(Math.sin(t/1000*s.s+s.p));x.globalAlpha=a;x.fillStyle='#E6EBFF';x.beginPath();x.arc(s.x,s.y,s.r,0,6.283);x.fill()}
+    x.globalAlpha=1;
+    if(!RM){ if(!shoot&&Math.random()<.004)shoot={x:Math.random()*W*.7+W*.2,y:Math.random()*H*.35,l:0};
+      if(shoot){shoot.l+=14;const len=Math.min(shoot.l,160),gx=x.createLinearGradient(shoot.x-shoot.l,shoot.y+shoot.l*.45,shoot.x-shoot.l+len,shoot.y+(shoot.l-len)*.45);
+        gx.addColorStop(0,'rgba(255,255,255,0)');gx.addColorStop(1,'rgba(255,230,190,.9)');x.strokeStyle=gx;x.lineWidth=1.6;x.beginPath();
+        x.moveTo(shoot.x-shoot.l,shoot.y+shoot.l*.45);x.lineTo(shoot.x-shoot.l+len,shoot.y+(shoot.l-len)*.45);x.stroke();if(shoot.l>W*.6)shoot=null}}
+  }
+  function loop(t){if(vis)draw(t);if(!RM)requestAnimationFrame(loop)}
+  size();addEventListener('resize',size);
+  if('IntersectionObserver' in window)new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
+  requestAnimationFrame(loop);
+})();
+
+/* story: night to dawn */
+const track=$('#track'), sky2=$('#sky2');
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const N1=[10,18,51],N2=[43,33,80];
 function story(){
-  const tr=document.getElementById('track'); if(!tr) return;
-  const r=tr.getBoundingClientRect(), span=r.height-innerHeight;
-  const p=Math.max(0,Math.min(1,-r.top/span));
-  document.querySelectorAll('#smsgs .m').forEach(m=>m.classList.toggle('show',p>=+m.dataset.th));
-  let typing=false;
-  document.querySelectorAll('#smsgs .typing').forEach(t=>{const on=p>=+t.dataset.a&&p<+t.dataset.b;t.classList.toggle('show',on);typing=typing||on});
-  const L=T[cur]; document.getElementById('stat').textContent=typing?({he:'מקליד/ה…',en:'typing…',ru:'печатает…',ar:'يكتب…',es:'escribiendo…',fr:'écrit…'})[cur]:L.chat_on;
-  document.getElementById('sbooked').classList.toggle('show',p>=.72);
-  document.getElementById('snotif').classList.toggle('show',p>=.82);
-  const cuts=[0,.22,.47,.78,1]; let c=0; for(let i=0;i<4;i++) if(p>=cuts[i]) c=i;
-  document.querySelectorAll('.cp').forEach(e=>e.classList.toggle('on',+e.dataset.c===c));
-  document.querySelectorAll('.bars i').forEach((e,i)=>e.style.setProperty('--f',Math.max(0,Math.min(1,(p-cuts[i])/(cuts[i+1]-cuts[i])))));
+  const r=track.getBoundingClientRect(), tot=r.height-innerHeight;
+  let p=Math.min(1,Math.max(0,-r.top/tot)); if(RM&&r.top<0)p=1;
+  $$('#smsgs .m').forEach(m=>m.classList.toggle('on',p>=+m.dataset.th));
+  $$('#smsgs .typing').forEach(t=>t.classList.toggle('on',p>=+t.dataset.a&&p<+t.dataset.b));
+  $('#sbooked').classList.toggle('on',p>=.74&&p<.84);
+  $('#snotif').classList.toggle('on',p>=.84);
+  const idx=p<.22?0:p<.5?1:p<.74?2:3;
+  $$('.cp').forEach(c=>c.classList.toggle('on',+c.dataset.c===idx));
+  $$('#prog b').forEach((b,i)=>{const a=[0,.22,.5,.74,1];b.style.transform=`scaleX(${Math.min(1,Math.max(0,(p-a[i])/(a[i+1]-a[i])))})`});
+  $('#clock').textContent=p<.45?'23:00':'23:01';
+  const c=mix(N1,N2,Math.max(0,(p-.3)/.7)); sky2.style.background=`radial-gradient(1200px 700px at 70% 110%, rgba(255,154,90,${(Math.max(0,p-.6)*.55).toFixed(3)}), transparent 60%), rgb(${c})`;
 }
 let tick=false; addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(()=>{story();tick=false})}},{passive:true}); addEventListener('resize',story);
-const lb=document.getElementById('lang');
-document.getElementById('langBtn').onclick=e=>{e.stopPropagation();lb.classList.toggle('open')};
-document.getElementById('langList').onclick=e=>{const b=e.target.closest('button[data-l]');if(b){setLang(b.dataset.l);lb.classList.remove('open')}};
-document.addEventListener('click',()=>lb.classList.remove('open'));
-const hd=document.getElementById('hd'); const sc=()=>hd.classList.toggle('solid',scrollY>20); addEventListener('scroll',sc,{passive:true}); sc();
-document.getElementById('yr').textContent=new Date().getFullYear();
-const io=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12}):null;
-document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+
+/* bento spotlight follows pointer */
+$$('.cell').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')}));
+
+/* dial ticks */
+$('#ticks').innerHTML=Array.from({length:24},(_,i)=>{const a=i/24*6.283,r1=i%6?78:72;return `<line x1="${95+Math.sin(a)*r1}" y1="${95-Math.cos(a)*r1}" x2="${95+Math.sin(a)*84}" y2="${95-Math.cos(a)*84}" stroke="rgba(238,240,250,${i%6?.25:.6})" stroke-width="${i%6?1.5:2.5}"/>`}).join('');
+
+/* greetings: highlight the language being "spoken" */
+let gi=0; if(!RM)setInterval(()=>{const g=$$('#greets span');if(!g.length)return;g.forEach(s=>s.classList.remove('on'));g[gi++%g.length].classList.add('on')},1600);
+
+$('#yr').textContent=new Date().getFullYear();
 const q=new URLSearchParams(location.search).get('lang');
 const nav=(navigator.language||'he').slice(0,2);
 setLang(q||store('replai-lang')||(T[nav]?nav:'he'));
-</script>
-</body>
-</html>
+</script></body></html>
