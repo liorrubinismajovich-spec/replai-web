@@ -168,6 +168,10 @@ html[dir=rtl] .clock{text-align:right}
 .prog i b{position:absolute;inset:0;background:var(--amber);transform-origin:left;transform:scaleX(0)}
 html[dir=rtl] .prog i b{transform-origin:right}
 .sphone{transform:none}
+.shint{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:5;display:flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:var(--amber);color:#0A1233;font-weight:700;font-size:17px;line-height:1;white-space:nowrap;pointer-events:none;transition:opacity .35s}
+.shint.off{opacity:0}
+.shint svg{width:16px;height:16px;animation:shint 1.4s ease-in-out infinite}
+@keyframes shint{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
 .booked{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.6);background:var(--wa);color:#05210F;border-radius:20px;padding:16px 22px;font-weight:700;display:flex;align-items:center;gap:10px;opacity:0;transition:.45s cubic-bezier(.2,.9,.3,1.3);z-index:5;white-space:nowrap;box-shadow:0 20px 60px rgba(37,211,102,.45)}
 .booked.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .notif{position:absolute;top:44px;left:12px;right:12px;background:rgba(240,242,250,.96);color:#0A1233;border-radius:20px;padding:12px 14px;display:flex;gap:12px;align-items:center;transform:translateY(-140%);opacity:0;transition:transform .5s cubic-bezier(.2,.9,.3,1.2),opacity .3s;z-index:6;box-shadow:0 20px 40px rgba(0,0,0,.4)}
@@ -379,6 +383,7 @@ footer .brand{color:var(--ink);margin-bottom:12px}
       </div>
       <div class="inputbar"><div class="fld"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 007 0M9 9.5h.01M15 9.5h.01"/></svg><i></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12l-8.5 8.5a5.5 5.5 0 01-7.8-7.8L13 4.5a3.7 3.7 0 015.2 5.2l-8.3 8.3a1.8 1.8 0 01-2.6-2.6L15 7.7"/></svg></div><div class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg></div></div><div class="home"></div>
       <div class="booked" id="sbooked"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="booked"></span></div>
+      <div class="shint" id="shint" aria-hidden="true"><span data-t="scroll_hint"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 12.5l7 7 7-7"/></svg></div>
       <div class="notif" id="snotif"><span class="mark">R<i>.</i></span><div><small class="ltr">ReplAI · <span data-t="nt"></span></small><b data-t="nb"></b><span data-t="nc"></span></div></div>
     </div></div></div>
   </div></div></div>
@@ -545,6 +550,7 @@ function story(){
   $$('#smsgs .typing').forEach(t=>t.classList.toggle('on',p>=+t.dataset.a&&p<+t.dataset.b));
   $('#sbooked').classList.toggle('on',p>=.74&&p<.84);
   $('#snotif').classList.toggle('on',p>=.84);
+  $('#shint').classList.toggle('off',p>=.06);
   const idx=p<.22?0:p<.5?1:p<.74?2:3;
   $$('.cp').forEach(c=>c.classList.toggle('on',+c.dataset.c===idx));
   $$('#prog b').forEach((b,i)=>{const a=[0,.22,.5,.74,1];b.style.transform=`scaleX(${Math.min(1,Math.max(0,(p-a[i])/(a[i+1]-a[i])))})`});
