@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0A1233">
+<title>📅</title>
+<link rel="icon" href="favicon.png">
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:24px;background:#0A1233;color:#EEF0FA;font:400 17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{width:100%;max-width:420px}
+h1{font-size:28px;line-height:1.2;font-weight:800;overflow-wrap:anywhere}
+.serv{color:#C6CFFF;margin-top:6px;font-size:18px}
+.dia{margin-top:28px;font-size:20px;font-weight:600}
+.dia::first-letter{text-transform:uppercase}
+.hora{font-size:64px;font-weight:800;line-height:1.1;letter-spacing:-.02em;direction:ltr;unicode-bidi:isolate;display:inline-block;color:#FFB24A}
+.dir{color:#B4BCDD;margin-top:6px;overflow-wrap:anywhere}
+.btns{display:flex;flex-direction:column;gap:12px;margin-top:32px}
+a.b{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:16px;font-weight:700;color:#EEF0FA;border:1px solid rgba(238,240,250,.3)}
+a.b:first-child{background:#FFB24A;color:#1B1300;border-color:#FFB24A}
+a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.nota{color:#B4BCDD;font-size:15px;margin-top:20px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <p id="espera" role="status">…</p>
+  <section id="ok" hidden>
+    <h1 id="neg"></h1><p class="serv" id="serv"></p>
+    <p class="dia" id="dia"></p><div class="hora" id="hora"></div><p class="dir" id="dir"></p>
+    <div class="btns" id="btns"><a class="b" id="g" rel="noopener"></a><a class="b" id="i"></a></div>
+    <p class="nota" id="nota" hidden></p>
+  </section>
+</main>
+<script>
+(function(){
+var API='https://liorrubin.app.n8n.cloud/webhook/replai-cal';
+var T={
+he:{g:'הוספה ל־Google Calendar',i:'הוספה ליומן של iPhone',m:'התור הזה עודכן. אם כבר שמרתם אותו ביומן, מחקו את הישן.',x:'התור הזה כבר לא קיים או שהקישור לא תקין. אפשר לכתוב לעסק בוואטסאפ.',r:'לא הצלחנו לטעון את התור. נסו לרענן את הדף.',w:'טוען…'},
+en:{g:'Add to Google Calendar',i:'Add to iPhone calendar',m:'This appointment was updated. If you had already saved it, delete the old one.',x:'This appointment no longer exists or the link is not valid. You can write to the business on WhatsApp.',r:'We could not load your appointment. Try refreshing the page.',w:'Loading…'},
+es:{g:'Agregar a Google Calendar',i:'Agregar al calendario del iPhone',m:'Este turno se actualizó. Si ya lo habías guardado, borra el anterior.',x:'Este turno ya no existe o el link no es válido. Puedes escribirle al negocio por WhatsApp.',r:'No pudimos cargar tu turno. Prueba a recargar la página.',w:'Cargando…'},
+ru:{g:'Добавить в Google Календарь',i:'Добавить в календарь iPhone',m:'Эта запись изменилась. Если вы уже сохранили её, удалите старую.',x:'Этой записи больше нет или ссылка недействительна. Напишите в WhatsApp.',r:'Не удалось загрузить запись. Обновите страницу.',w:'Загрузка…'},
+ar:{g:'إضافة إلى تقويم Google',i:'إضافة إلى تقويم iPhone',m:'تم تحديث هذا الموعد. إذا كنت قد حفظته من قبل، احذف القديم.',x:'هذا الموعد لم يعد موجودًا أو الرابط غير صالح. يمكنك مراسلة المكان عبر واتساب.',r:'لم نتمكن من تحميل الموعد. حاول تحديث الصفحة.',w:'جارٍ التحميل…'},
+fr:{g:'Ajouter à Google Agenda',i:"Ajouter au calendrier de l'iPhone",m:"Ce rendez-vous a été modifié. Si vous l'aviez déjà enregistré, supprimez l'ancien.",x:"Ce rendez-vous n'existe plus ou le lien n'est pas valide. Vous pouvez écrire à l'établissement sur WhatsApp.",r:"Impossible de charger le rendez-vous. Essayez d'actualiser la page.",w:'Chargement…'}};
+var LOC={he:'he-IL',en:'en-GB',es:'es-ES',ru:'ru-RU',ar:'ar-u-nu-latn',fr:'fr-FR'};
+var $=function(i){return document.getElementById(i)};
+var L;
+function idioma(l){L=T[l]?l:'he';document.documentElement.lang=L;document.documentElement.dir=(L==='he'||L==='ar')?'rtl':'ltr'}
+idioma((navigator.language||'he').slice(0,2).replace('iw','he'));
+$('espera').textContent=T[L].w;
+function falla(k){$('ok').hidden=true;$('espera').hidden=false;$('espera').textContent=T[L][k]}
+var p=location.search.slice(1).split('&')[0].split('/');
+var s=decodeURIComponent(p[0]||''),e=p[1]||'';
+if(!/^[a-z0-9-]{2,60}$/i.test(s)||!/^[a-zA-Z0-9_]{5,200}$/.test(e)){falla('x');return}
+var q='?s='+encodeURIComponent(s)+'&e='+encodeURIComponent(e);
+fetch(API+q+'&f=json').then(function(r){if(r.status===404)return null;if(!r.ok)throw 0;return r.json()}).then(function(d){
+  if(!d||!d.inicio){falla('x');return}
+  idioma(d.idioma);var t=T[L],a=new Date(d.inicio),b=new Date(d.fin),tz={timeZone:'Asia/Jerusalem'};
+  document.title='📅 '+d.negocio;
+  $('neg').textContent=d.negocio;$('serv').textContent=d.servicio;$('dir').textContent=d.direccion;
+  $('dia').textContent=a.toLocaleDateString(LOC[L],Object.assign({weekday:'long',day:'numeric',month:'long'},tz));
+  $('hora').textContent=a.toLocaleTimeString('en-GB',Object.assign({hour:'2-digit',minute:'2-digit'},tz));
+  var u=function(x){return x.toISOString().replace(/[-:]|\.\d{3}/g,'')};
+  $('g').textContent=t.g;
+  $('g').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(d.titulo)+'&dates='+u(a)+'/'+u(b)+'&location='+encodeURIComponent(d.direccion)+'&details='+encodeURIComponent(d.detalle);
+  $('i').textContent=t.i;$('i').href=API+q;
+  if(/iPhone|iPad|Macintosh/.test(navigator.userAgent))$('btns').insertBefore($('i'),$('g'));
+  if(d.cambios>0){$('nota').textContent=t.m;$('nota').hidden=false}
+  $('espera').hidden=true;$('ok').hidden=false;
+}).catch(function(){falla('r')});
+})();
+</script>
+</body>
+</html>
